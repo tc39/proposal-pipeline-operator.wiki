@@ -29,5 +29,5 @@ items = Array.isArray(items) ? items : [items]
 
 // After
 const items = base64ToJSON(response.data.content)
-              |> => Array.isArray(x) ? x : [x]
+              |> x => Array.isArray(x) ? x : [x]
 ```
