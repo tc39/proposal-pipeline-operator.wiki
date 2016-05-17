@@ -4,7 +4,7 @@ An unsorted list of real-world use cases.
 // Before
 return item[item.length-1] === '/'
   ? Array.flattenOneLevel(
-      yield crawlFolder(id, Git.fileTreeUrl(id, item))
+      await crawlFolder(id, Git.fileTreeUrl(id, item))
     )
 
   : { type: 'file', name: Path.basename(item), path: item }
@@ -12,7 +12,7 @@ return item[item.length-1] === '/'
 // After
 return item[item.length-1] === '/'
   ? Git.fileTreeUrl(id, item)
-    |> url => (yield crawlFolder(id, url))
+    |> url => await crawlFolder(id, url)
     |> Array.flattenOneLevel
 
   : { type: 'file', name: Path.basename(item), path: item }
