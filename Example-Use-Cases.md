@@ -6,7 +6,10 @@ Easy to type & delete logging, assuming you have a friendly log function on hand
 
 ```js
 function log (message) {
-  return (...args) => console.log(message, ...args)
+  return function (subject) {
+    console.log(message, subject)
+    return subject
+  }
 }
 
 
