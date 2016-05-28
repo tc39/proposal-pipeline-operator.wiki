@@ -1,5 +1,22 @@
 An unsorted list of real-world use cases.
 
+### Quick Debugging
+
+Easy to type & delete logging, assuming you have a friendly log function on hand.
+
+```js
+function log (message) {
+  return (...args) => console.log(message, ...args)
+}
+
+
+// Code to debug: Before
+unify( env, constraints.map( c => t.substitute(subst, c) ) )
+
+// Code to debug: After
+unify( env, constraints.map( c => t.substitute(subst, c) ) |>log('Constraints') )
+```
+
 ### Usage with Ternary
 
 ```js
