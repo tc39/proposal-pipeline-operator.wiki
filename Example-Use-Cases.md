@@ -13,11 +13,17 @@ function log (message) {
 }
 
 
-// Code to debug: Before
+// Before
 unify( env, constraints.map( c => t.substitute(subst, c) ) )
 
-// Code to debug: After
-unify( env, constraints.map( c => t.substitute(subst, c) ) |>log('Constraints') )
+// After
+constraints.map( c => t.substitute(subst, c) )
+|> unify.papp(env)
+
+// After, with debugging console log
+constraints.map( c => t.substitute(subst, c) )
+|> log("Constraints:")
+|> unify.papp(env)
 ```
 
 ### Usage with Ternary
