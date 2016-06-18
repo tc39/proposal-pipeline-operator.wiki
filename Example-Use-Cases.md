@@ -20,7 +20,7 @@ unify( env, constraints.map( c => t.substitute(subst, c) ) )
 constraints.map( c => t.substitute(subst, c) )
 |> unify.papp(env)
 
-// After, with debugging console log
+// After, with debugging
 constraints.map( c => t.substitute(subst, c) )
 |> log("Constraints:")
 |> unify.papp(env)
