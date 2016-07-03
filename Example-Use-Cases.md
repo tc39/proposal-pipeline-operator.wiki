@@ -57,3 +57,16 @@ items = Array.isArray(items) ? items : [items]
 const items = base64ToJSON(response.data.content)
               |> x => Array.isArray(x) ? x : [x]
 ```
+
+### Functional Updates
+
+```js
+// Before:
+return Event.create(
+  Object.assign(attrs, { parent_id: parentId, status: 'draft' })
+)
+
+// After:
+return Object.assign(attrs, { parent_id: parentId, status: 'draft' })
+  |> Event.create
+```
