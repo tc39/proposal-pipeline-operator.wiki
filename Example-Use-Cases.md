@@ -1,5 +1,26 @@
 An unsorted list of real-world use cases.
 
+### Straight-forward Cases
+
+```js
+// Before
+if ( cache && localStorage.getItem(endpoint) ) {
+  return m.prop( JSON.parse( localStorage.get(endpoint) ) )
+}
+
+// After
+if ( cache && localStorage.getItem(endpoint) ) {
+  return localStorage.get(endpoint)
+      |> JSON.parse
+      |> m.prop
+}
+
+// Alternatively
+if ( cache && localStorage.getItem(endpoint) ) {
+  return localStorage.get(endpoint) |> JSON.parse |> m.prop
+}
+```
+
 ### Quick Debugging
 
 Easy to type & delete logging, assuming you have a friendly log function on hand.
