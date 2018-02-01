@@ -2,6 +2,12 @@
 
 The threads are becoming unwieldy, so here's the current status of the pipeline proposals.
 
+- [Proposal 1: F-sharp Style](#proposal-1-f-sharp-style)
+- [Proposal 2: Hack Style](#proposal-1-hack-style)
+- [Proposal 3: Split Mix](#proposal-3-split-mix)
+- [Proposal 4: Smart Mix](#proposal-4-smart-mix)
+
+
 ## Goals
 
 - **Requirement:** Easy composition of functions for immediate invocation
@@ -114,7 +120,7 @@ Current debates:
 - Should an additional operator be added to appease curried function use?
   - `|>>` would behave like the F-sharp style proposal
 
-## Proposal M1
+## Proposal 3: Split Mix
 
 Since both F-sharp and Hack style proposals have desirable properties, it's worth considering proposals that mix them together in a cohesive manner.
 
@@ -165,7 +171,7 @@ Current debates:
 - Do we really need to add *two* operators for pipelining?
 - Same issue for `$` placeholder token
 
-## Proposal M2
+## Proposal 4: Smart Mix
 
 M2 proposes:
 
