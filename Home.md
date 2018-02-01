@@ -105,3 +105,5 @@ Current debates:
 - How should nested pipelines work?
   - [To summarize](https://github.com/tc39/proposal-pipeline-operator/issues/84#issuecomment-360681313): Ban nested pipelines or allow full variable scoping & shadowing behavior?
 - Is this proposal's behavior too difficult to teach?
+- Should an additional operator be added to appease curried function use?
+  - `|>>` would behave like the F-sharp style proposal
