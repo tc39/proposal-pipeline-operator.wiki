@@ -113,3 +113,105 @@ Current debates:
 - Is this proposal's behavior too difficult to teach?
 - Should an additional operator be added to appease curried function use?
   - `|>>` would behave like the F-sharp style proposal
+
+## Proposal M1
+
+Since both F-sharp and Hack style proposals have desirable properties, it's worth considering proposals that mix them together in a cohesive manner.
+
+M1 proposes:
+
+- One operator for implicit invocation (F-sharp style)
+- One operator for explicit placeholders (Hack style)
+
+```js
+// Basic Usage
+x |> f     //-->   f(x)
+x |: f($)  //-->   f(x)
+
+x |> f(y)     //-->   f(y)(x)
+x |: f(y)($)  //-->   Syntax Error
+
+// 2+ Arity Usage
+x |: f($,10)   //-->  f(x,10)
+
+// Async Solution (Note this would not require special casing)
+x |: await f($)       //-->  await f(x)
+x |: await f($) |> g  //-->  g(await f(x))
+
+// Arbitrary Expressions
+f(x) |: $.data           //-->  f(x).data
+f(x) |: $[$.length-1]    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |: { result: $ }    //-->  { result: f(x) }
+
+// Complex Example
+anArray
+  |: pickEveryN($, 2)
+  |: $.filter(...)
+  |> makeQuery
+  |: await readDB($, config)
+  |> extractRemoteUrl
+  |> fetch
+  |: await $
+  |> parse
+  |> console.log;
+```
+
+Characteristics:
+
+- All benefits of two main proposals while avoiding their downsides.
+
+Current debates:
+
+- Do we really need to add *two* operators for pipelining?
+- Same issue for `$` placeholder token
+
+## Proposal M2
+
+M2 proposes:
+
+- Combine features of the two main propals into a single operator.
+- F-sharp behavior by default, Hack behavior when placeholder is present.
+
+```js
+// Basic Usage
+x |> f     //-->   f(x)
+x |> f(y)  //-->   f(x)(y)
+x |> f($)  //-->   f(x)
+
+x |> f(y)     //-->   f(y)(x)
+x |> f(y)($)  //-->   f(y)(x)
+
+// 2+ Arity Usage
+x |> f($,10)   //-->  f(x,10)
+
+// Async Solution (Note this would not require special casing)
+x |> await f($)       //-->  await f(x)
+x |> await f($) |> g  //-->  g(await f(x))
+
+// Arbitrary Expressions
+f(x) |> $.data           //-->  f(x).data
+f(x) |> $[$.length-1]    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |> { result: $ }    //-->  { result: f(x) }
+
+// Complex Example
+anArray
+  |> pickEveryN($, 2)
+  |> $.filter(...)
+  |> makeQuery
+  |> await readDB($, config)
+  |> extractRemoteUrl
+  |> fetch
+  |> await $
+  |> parse
+  |> console.log;
+```
+
+Characteristics:
+
+- All benefits of two main proposals while avoiding their downsides
+- Only one operator required
+
+Current debates:
+
+- Is this behavior too confusing?
+- Same issue for `$` placeholder token
