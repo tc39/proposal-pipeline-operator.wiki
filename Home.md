@@ -34,11 +34,14 @@ f(x) |> (a => ({ result: a }))  //-->  { result: f(x) }
 anArray
   |> (a => pickEveryN(a, 2))
   |> (a => a.filter(...))
-  |> shuffle
-  |> (a => a.map(...))
-  |> Promise.all
+  |> makeQuery
+  |> (a => readDB(a, config))
   |> await
-  |> (a => a.forEach(console.log));
+  |> extractRemoteUrl
+  |> fetch
+  |> await
+  |> parse
+  |> console.log;
 ```
 
 Characteristics:
@@ -79,12 +82,15 @@ f(x) |> { result: $ }    //-->  { result: f(x) }
 
 // Complex Example
 anArray
-  |> pickEveryN($, 2)
+  |> pickEveryN($, 2))
   |> $.filter(...)
-  |> shuffle($)
-  |> $.map(...)
-  |> await Promise.all($)
-  |> $.forEach(console.log);
+  |> makeQuery($)
+  |> await readDB($, config)
+  |> extractRemoteUrl($)
+  |> fetch($)
+  |> await $
+  |> parse($)
+  |> console.log($);
 ```
 
 Characteristics:
