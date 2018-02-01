@@ -124,7 +124,7 @@ Current debates:
 
 Since both F-sharp and Hack style proposals have desirable properties, it's worth considering proposals that mix them together in a cohesive manner.
 
-M1 proposes:
+Split mix proposes:
 
 - One operator for implicit invocation (F-sharp style)
 - One operator for explicit placeholders (Hack style)
@@ -172,8 +172,6 @@ Current debates:
 - Same issue for `$` placeholder token
 
 ## Proposal 4: Smart Mix
-
-M2 proposes:
 
 - Combine features of the two main propals into a single operator.
 - F-sharp behavior by default, Hack behavior when placeholder is present.
