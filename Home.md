@@ -1,1 +1,107 @@
-Welcome to the es-pipeline-operator wiki!
+# Overview
+
+The threads are becoming unwieldy, so here's the current status of the pipeline proposals.
+
+## Goals
+
+- **Requirement:** Easy composition of functions for immediate invocation
+- **Requirement:** Usable with any function arity
+- **Requirement:** Able to `await` in the middle of a pipeline
+- **Nice to have:** Arbitrary expressions
+
+## Proposal 1: F-sharp Style
+
+The F-sharp style `|>` invokes the right-hand side with the evaluated result of the left.
+
+```js
+// Basic Usage
+x |> f     //-->  f(x)
+x |> f(y)  //-->  f(y)(x)
+
+// 2+ Arity Usage
+x |> (a => f(a,10))   //-->  f(x,10)
+
+// Async Solution
+x |> f |> await       //-->  await f(x)
+x |> f |> await |> g  //-->  g(await f(x))
+
+// Arbitrary Expressions
+f(x) |> (a => a.data)           //-->  f(x).data
+f(x) |> (a => a[a.length-1])    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |> (a => ({ result: a }))  //-->  { result: f(x) }
+
+// Complex example
+anArray
+  |> (a => pickEveryN(a, 2))
+  |> (a => a.filter(...))
+  |> shuffle
+  |> (a => a.map(...))
+  |> Promise.all
+  |> await
+  |> (a => a.forEach(console.log));
+```
+
+Characteristics:
+
+  - Conceptually simplest
+  - `|> await` seems to be a good async solution
+  - Works great with unary and curried functions, but not very ergonomic (without an added solution) for anything else
+
+Current debates:
+
+- Are arrow functions too verbose for 2+ arity functions?
+  - Potential solution: [Partial application proposal](https://github.com/rbuckton/proposal-partial-application)
+  - Potential solution: [Pipeline placeholders](https://github.com/tc39/proposal-pipeline-operator/issues/75)
+- Are arrow functions verbose for arbitrary expressions?
+  - No currently proposed solutions.
+
+## Proposal 2: Hack Style
+
+The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side.
+
+```js
+// Basic Usage
+x |> f($)     //-->   f(x)
+x |> f(y)($)  //-->   f(y)(x)
+x |> f        //-->   Syntax Error
+
+// 2+ Arity Usage
+x |> f($,10)   //-->  f(x,10)
+
+// Async Solution (Note this would not require special casing)
+x |> await f($)          //-->  await f(x)
+x |> await f($) |> g($)  //-->  g(await f(x))
+
+// Arbitrary Expressions
+f(x) |> $.data           //-->  f(x).data
+f(x) |> $[$.length-1]    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |> { result: $ }    //-->  { result: f(x) }
+
+// Complex Example
+anArray
+  |> pickEveryN($, 2)
+  |> $.filter(...)
+  |> shuffle($)
+  |> $.map(...)
+  |> await Promise.all($)
+  |> $.forEach(console.log);
+```
+
+Characteristics:
+
+- Fully explicit (no implicit invocations)
+- Works great for 2+ arity functions and arbitrary expressions (including `await`)
+- Use with unary functions is not bad, but not the best either
+- Not very ergonomic for curried functions
+
+Current debates:
+
+- Is `$` a bad choice?
+  - **Pro:** It's a valid identifier and looks like what it behaves like: a variable.
+  - **Con:** It's a valid identifier and could clash with common libraries like jQuery.
+- Should an operator be used instead of `$` ?
+  - `?` was original proposal, but due to arbitrary expressions it gets too confusing with the [optional chaining](https://github.com/TC39/proposal-optional-chaining) and [nullish coalescing](https://github.com/tc39/proposal-nullish-coalescing) proposals.
+  - `^^` is generally proposed.
+- How should nested pipelines work?
+  - [To summarize](https://github.com/tc39/proposal-pipeline-operator/issues/84#issuecomment-360681313): Ban nested pipelines or allow full variable scoping & shadowing behavior?
+- Is this proposal's behavior too difficult to teach?
