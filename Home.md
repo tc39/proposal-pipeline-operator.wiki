@@ -106,6 +106,7 @@ Characteristics:
 - Works great for 2+ arity functions and arbitrary expressions (including `await`, `yield`, and `yield *`)
 - Use with unary functions is not bad, but not the best either
 - Not very ergonomic for curried functions
+- Depending on chosen placeholder token, may or may not be incompatible with the [partial application proposal](https://github.com/rbuckton/proposal-partial-application)
 
 Current debates:
 
@@ -166,6 +167,7 @@ anArray
 Characteristics:
 
 - All benefits of two main proposals while avoiding their downsides.
+- Compatible with the [partial application proposal](https://github.com/rbuckton/proposal-partial-application)
 
 Current debates:
 
@@ -215,6 +217,7 @@ Characteristics:
 
 - All benefits of two main proposals while avoiding their downsides
 - Only one operator required
+- Depending on chosen placeholder token, may or may not be incompatible with the [partial application proposal](https://github.com/rbuckton/proposal-partial-application)
 
 Current debates:
 
