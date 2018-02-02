@@ -13,7 +13,8 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - **Requirement:** Easy composition of functions for immediate invocation
 - **Requirement:** Usable with any function arity
 - **Requirement:** Able to `await` in the middle of a pipeline
-- **Nice to have:** Arbitrary expressions
+- **Nice to have?:** Able to `yield` or `yield *` in the middle of a pipeline
+- **Nice to have:** Other arbitrary expressions (arithmetic operations, array/object literals, etc.)
 
 ## Proposal 1: F-sharp Style
 
