@@ -123,7 +123,7 @@ Current debates:
   - Or `|>` could be F-sharp style while `|:` or something else would be Hack style
   - See [Proposal 3: Split Mix](#proposal-3-split-mix)
 
-## Proposal 3: Split Mixture (Two Operators)
+## Proposal 3: Split Mix
 
 Since both F-sharp and Hack style proposals have desirable properties, it's worth considering proposals that mix them together in a cohesive manner. Discussed in [issue #89](../../issues/89); previously discussed in [issue #89](../../issues/75) and [issue #89](../../issues/84).
 
@@ -175,7 +175,7 @@ Current debates:
 - Do we really need to add *two* operators for pipelining?
 - Same issue for `$` placeholder token
 
-## Proposal 4: Smart Mixture (One Operator)
+## Proposal 4: Smart Mix
 
 - Combine features of the two main propals into a single operator.
 - F-sharp behavior by default, Hack behavior when placeholder is present.
