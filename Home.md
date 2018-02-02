@@ -7,7 +7,6 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - [Proposal 3: Split Mix](#proposal-3-split-mix)
 - [Proposal 4: Smart Mix](#proposal-4-smart-mix)
 
-
 ## Goals
 
 - **Requirement:** Easy composition of functions for immediate invocation
@@ -18,7 +17,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 
 ## Proposal 1: F-sharp Style
 
-The F-sharp style `|>` invokes the right-hand side with the evaluated result of the left.
+The F-sharp style `|>` invokes the right-hand side with the evaluated result of the left. It also has been called call style and tacit style / point-free style.
 
 ```js
 // Basic Usage
@@ -67,7 +66,7 @@ Current debates:
 
 ## Proposal 2: Hack Style
 
-The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side.
+The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](../../issues/84). It has also been called binding style, placeholder style, and parameterized style.
 
 ```js
 // Basic Usage
@@ -103,9 +102,9 @@ anArray
 Characteristics:
 
 - Fully explicit (no implicit invocations)
-- Works great for 2+ arity functions and arbitrary expressions (including `await`, `yield`, and `yield *`)
+- Works great for 2+ arity functions and arbitrary expressions (including `await`, `yield`, and `yield *`)
 - Use with unary functions is not bad, but not the best either
-- Not very ergonomic for curried functions
+- Not as ergonomic as F-sharp style for curried functions
 - Depending on chosen placeholder token, may or may not be incompatible with the [partial application proposal](https://github.com/rbuckton/proposal-partial-application)
 
 Current debates:
@@ -121,10 +120,12 @@ Current debates:
 - Is this proposal's behavior too difficult to teach?
 - Should an additional operator be added to appease curried function use?
   - `|>>` would behave like the F-sharp style proposal
+  - Or `|>` could be F-sharp style while `|:` or something else would be Hack style
+  - See [Proposal 3: Split Mix](#proposal-3-split-mix)
 
-## Proposal 3: Split Mix
+## Proposal 3: Split Mixture (Two Operators)
 
-Since both F-sharp and Hack style proposals have desirable properties, it's worth considering proposals that mix them together in a cohesive manner.
+Since both F-sharp and Hack style proposals have desirable properties, it's worth considering proposals that mix them together in a cohesive manner. Discussed in [issue #89](../../issues/89); previously discussed in [issue #89](../../issues/75) and [issue #89](../../issues/84).
 
 Split mix proposes:
 
@@ -174,10 +175,11 @@ Current debates:
 - Do we really need to add *two* operators for pipelining?
 - Same issue for `$` placeholder token
 
-## Proposal 4: Smart Mix
+## Proposal 4: Smart Mixture (One Operator)
 
 - Combine features of the two main propals into a single operator.
 - F-sharp behavior by default, Hack behavior when placeholder is present.
+- First proposed in [issue #75](../../issues/75); also .
 
 ```js
 // Basic Usage
