@@ -103,7 +103,7 @@ anArray
 Characteristics:
 
 - Fully explicit (no implicit invocations)
-- Works great for 2+ arity functions and arbitrary expressions (including `await`)
+- Works great for 2+ arity functions and arbitrary expressions (including `await`, `yield`, and `yield *`)
 - Use with unary functions is not bad, but not the best either
 - Not very ergonomic for curried functions
 
