@@ -122,6 +122,7 @@ Current debates:
   - `|>>` would behave like the F-sharp style proposal
   - Or `|>` could be F-sharp style while `|:` or something else would be Hack style
   - See [Proposal 3: Split Mix](#proposal-3-split-mix)
+- [Should right-hand expressions with no placeholders be a syntax error?](https://github.com/tc39/proposal-pipeline-operator/issues/84#issuecomment-362767598)
 
 ## Proposal 3: Split Mix
 
