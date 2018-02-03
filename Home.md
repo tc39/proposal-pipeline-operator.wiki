@@ -63,6 +63,7 @@ Current debates:
   - Potential solution: [Pipeline placeholders](https://github.com/tc39/proposal-pipeline-operator/issues/75)
 - Are arrow functions verbose for arbitrary expressions?
   - No currently proposed solutions.
+- Should `yield` and `yield *` also be handled? See [issue #90](https://github.com/tc39/proposal-pipeline-operator/issues/90).
 
 ## Proposal 2: Hack Style
 
