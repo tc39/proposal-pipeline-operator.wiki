@@ -228,4 +228,4 @@ Characteristics:
 Current debates:
 
 - Is this behavior too confusing?
-- Same issue for `$` placeholder token
+- Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style).
