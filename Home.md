@@ -115,7 +115,8 @@ Current debates:
   - **Con:** It's a valid identifier and could clash with common libraries like jQuery.
 - Should an operator be used instead of `$` ?
   - `?` was original proposal, but due to arbitrary expressions it gets too confusing with the [optional chaining](https://github.com/TC39/proposal-optional-chaining) and [nullish coalescing](https://github.com/tc39/proposal-nullish-coalescing) proposals.
-  - `^^` is generally proposed.
+  - `^^`, `><`, and `%%` have also been proposed.
+  - [`<>` would conflict with JSX and E4X](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349).
 - How should nested pipelines work?
   - [To summarize](https://github.com/tc39/proposal-pipeline-operator/issues/84#issuecomment-360681313): Ban nested pipelines or allow full variable scoping & shadowing behavior?
 - Is this proposal's behavior too difficult to teach?
