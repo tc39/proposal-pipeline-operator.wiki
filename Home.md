@@ -3,7 +3,7 @@
 The threads are becoming unwieldy, so here's the current status of the pipeline proposals.
 
 - [Proposal 1: F-sharp Style](#proposal-1-f-sharp-style)
-- [Proposal 2: Hack Style](#proposal-1-hack-style)
+- [Proposal 2: Hack Style](#proposal-2-hack-style)
 - [Proposal 3: Split Mix](#proposal-3-split-mix)
 - [Proposal 4: Smart Mix](#proposal-4-smart-mix)
 
@@ -130,8 +130,8 @@ Since both F-sharp and Hack style proposals have desirable properties, it's wort
 
 Split mix proposes:
 
-- One operator for implicit invocation (F-sharp style)
-- One operator for explicit placeholders (Hack style)
+- One operator for implicit invocation (F-sharp style), e.g., `|>`
+- One operator for explicit placeholders (Hack style), e.g., `|:` or `|>>`
 
 ```js
 // Basic Usage
@@ -170,17 +170,19 @@ Characteristics:
 
 - All benefits of two main proposals while avoiding their downsides.
 - Compatible with the [partial application proposal](https://github.com/rbuckton/proposal-partial-application)
+- Because Hack style could take care of `await`, `yield`, and `yield *`, would F-sharp style still need to have special cases for `|> await`, etc.?
 
 Current debates:
 
-- Do we really need to add *two* operators for pipelining?
-- Same issue for `$` placeholder token
+- Do we really need to add two operators for pipelining?
+- What should the operators look like?
+- Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style).
 
 ## Proposal 4: Smart Mix
 
 - Combine features of the two main propals into a single operator.
 - F-sharp behavior by default, Hack behavior when placeholder is present.
-- First proposed in [issue #75](../../issues/75); also .
+- First proposed in [issue #75](../../issues/75).
 
 ```js
 // Basic Usage
@@ -220,7 +222,7 @@ Characteristics:
 
 - All benefits of two main proposals while avoiding their downsides
 - Only one operator required
-- Depending on chosen placeholder token, may or may not be incompatible with the [partial application proposal](https://github.com/rbuckton/proposal-partial-application)
+- Depending on chosen placeholder token, may or may not be incompatible with the [partial-application proposal](https://github.com/rbuckton/proposal-partial-application)
 
 Current debates:
 
