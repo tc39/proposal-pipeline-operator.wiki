@@ -172,13 +172,13 @@ Characteristics:
 
 - All benefits of two main proposals while avoiding their downsides.
 - Compatible with the [partial application proposal](https://github.com/rbuckton/proposal-partial-application)
-- Because Hack style could take care of `await`, `yield`, and `yield *`, would F-sharp style still need to have special cases for `|> await`, etc.?
 
 Current debates:
 
 - Do we really need to add two operators for pipelining?
 - What should the operators look like?
 - Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style).
+- Because Hack style could take care of `await`, `yield`, and `yield *`, would F-sharp style still need to have special cases for `|> await`, etc.?
 
 ## Proposal 4: Smart Mix
 
@@ -230,3 +230,4 @@ Current debates:
 
 - Is this behavior too confusing?
 - Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style).
+- Same issue for unnecessity of special casing the F-sharp style `|> await`, `|> yield`, and `|> yield *` as in [Proposal 3](#proposal-3-split-mix).
