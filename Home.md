@@ -125,7 +125,7 @@ Current debates:
 
 ## Proposal 3: Split Mix
 
-Since both F-sharp and Hack style proposals have desirable properties, it's worth considering proposals that mix them together in a cohesive manner. Discussed in [issue #89](../../issues/89); previously discussed in [issue #89](../../issues/75) and [issue #89](../../issues/84).
+Since both F-sharp and Hack style proposals have desirable properties, it's worth considering proposals that mix them together in a cohesive manner. Discussed in [issue #89](../../issues/89); previously discussed in [issue #75](../../issues/75) and [issue #84](../../issues/84).
 
 Split mix proposes:
 
