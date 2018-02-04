@@ -60,7 +60,7 @@ Current debates:
 
 - Are arrow functions too verbose for 2+ arity functions?
   - Potential solution: [Partial application proposal](https://github.com/rbuckton/proposal-partial-application)
-  - Potential solution: [Pipeline placeholders](https://github.com/tc39/proposal-pipeline-operator/issues/75)
+  - Potential solution: Hack-style placeholders ([Proposal 3: Split Mix](#proposal-3-split-mix) and [Proposal 4: Smart Mix](#proposal-4-smart-mix))
 - Are arrow functions verbose for arbitrary expressions?
   - No currently proposed solutions.
 - Just like with `await`, arrow functions cannot handle `yield` and `yield *`. Should F-sharp style also have syntax for `yield` and `yield *` expressions? See [issue #90](https://github.com/tc39/proposal-pipeline-operator/issues/90).
@@ -106,7 +106,7 @@ Characteristics:
 - Works great for 2+ arity functions and arbitrary expressions (including `await`, `yield`, and `yield *`)
 - Use with unary functions is not bad, but not the best either
 - Not as ergonomic as F-sharp style for curried functions
-- Depending on chosen placeholder token, may or may not be incompatible with the [partial application proposal](https://github.com/rbuckton/proposal-partial-application)
+- Depending on chosen placeholder token ([issue #91](../../issues/91)), may or may not be incompatible with the [partial application proposal](https://github.com/rbuckton/proposal-partial-application)
 
 Current debates:
 
@@ -124,7 +124,7 @@ Current debates:
   - `|>>` would behave like the F-sharp style proposal
   - Or `|>` could be F-sharp style while `|:` or something else would be Hack style
   - See [Proposal 3: Split Mix](#proposal-3-split-mix)
-- [Should right-hand expressions with no placeholders be a syntax error?](https://github.com/tc39/proposal-pipeline-operator/issues/84#issuecomment-362767598)
+- [Should right-hand expressions with no placeholders be a syntax error?](https://github.com/tc39/proposal-pipeline-operator/issues/84#issuecomment-362767598) Does not apply to mix proposals
 
 ## Proposal 3: Split Mix
 
@@ -177,7 +177,7 @@ Current debates:
 
 - Do we really need to add two operators for pipelining?
 - What should the operators look like?
-- Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style).
+- Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style) (see [issue #91](../../issues/91)).
 - Because Hack style could take care of `await`, `yield`, and `yield *`, would F-sharp style still need to have special cases for `|> await`, etc.?
 
 ## Proposal 4: Smart Mix
@@ -224,10 +224,10 @@ Characteristics:
 
 - All benefits of two main proposals while avoiding their downsides
 - Only one operator required
-- Depending on chosen placeholder token, may or may not be incompatible with the [partial-application proposal](https://github.com/rbuckton/proposal-partial-application)
+- Depending on chosen placeholder token, may or may not be incompatible with the [partial-application proposal](https://github.com/rbuckton/proposal-partial-application) ([issue #91](../../issues/91))
 
 Current debates:
 
 - Is this behavior too confusing?
-- Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style).
+- Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style) ([issue #91](../../issues/91)).
 - Same issue for unnecessity of special casing the F-sharp style `|> await`, `|> yield`, and `|> yield *` as in [Proposal 3](#proposal-3-split-mix).
