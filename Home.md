@@ -184,7 +184,7 @@ Current debates:
 
 - Combine features of the two main propals into a single operator.
 - F-sharp behavior by default, Hack behavior when placeholder is present.
-- First proposed in [issue #75](../../issues/75).
+- Discussed in [issue #89](../../issues/89); first proposed in [issue #75](../../issues/75).
 
 ```js
 // Basic Usage
