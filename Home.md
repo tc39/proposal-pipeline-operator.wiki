@@ -89,7 +89,7 @@ f(x) |> { result: $ }    //-->  { result: f(x) }
 
 // Complex Example
 anArray
-  |> pickEveryN($, 2))
+  |> pickEveryN($, 2)
   |> $.filter(...)
   |> makeQuery($)
   |> await readDB($, config)
