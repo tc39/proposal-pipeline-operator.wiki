@@ -20,7 +20,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 The F-Sharp style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style.
 
 As of 2018-02-07, F-Sharp style is the closest match to both:
-* The current state of this proposal's specification.
+* The current state of the actual [Pipeline Operator proposal](https://github.com/tc39/proposal-pipeline-operator).
 * The current [babel implementation](https://babeljs.io/repl/build/5099/#?babili=false&browsers=&build=&builtIns=false&code_lz=MYewdgzgLgBAhgEwTAvDAHqgfDAntjGAajwChTRJYoALAJwFMHUYAmGAHx0QQAoBGAJSkgA&debug=false&forceAllTransforms=false&shippedProposals=false&circleciRepo=&evaluate=true&fileSize=false&lineWrap=false&presets=es2015%2Creact%2Cstage-0&prettier=false&targets=&version=7.0.0-beta.2%2Bpr.6335&envVersion=) of this operator.
 
 ```js
