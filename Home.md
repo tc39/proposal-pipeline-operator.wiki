@@ -15,13 +15,13 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - **Nice to have?:** Able to `yield` or `yield *` in the middle of a pipeline
 - **Nice to have:** Other arbitrary expressions (arithmetic operations, array/object literals, etc.)
 
-## Proposal 1: F-sharp Style
+## Proposal 1: F-Sharp (F#) Style
 
 The F-Sharp style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style.
 
-F-Sharp style is the closest match to both:
-* The current state of the pipeline operator spec
-* The current [babel implementation](https://babeljs.io/repl/build/5099/#?babili=false&browsers=&build=&builtIns=false&code_lz=MYewdgzgLgBAhgEwTAvDAHqgfDAntjGAajwChSAzAVzGCgEtwYALAUwBt2QAKAShgDepGDABOrKFVFgYAJhgAfHIgTcAjL1IBfUkA&debug=false&forceAllTransforms=false&shippedProposals=false&circleciRepo=&evaluate=true&fileSize=false&lineWrap=false&presets=es2015%2Creact%2Cstage-0&prettier=false&targets=&version=7.0.0-beta.2%2Bpr.6335&envVersion=) of this feature (as of 2018-02-07).
+As of 2018-02-07, F-Sharp style is the closest match to both:
+* The current state of this proposal's specification.
+* The current [babel implementation](https://babeljs.io/repl/build/5099/#?babili=false&browsers=&build=&builtIns=false&code_lz=MYewdgzgLgBAhgEwTAvDAHqgfDAntjGAajwChSAzAVzGCgEtwYALAUwBt2QAKAShgDepGDABOrKFVFgYAJhgAfHIgTcAjL1IBfUkA&debug=false&forceAllTransforms=false&shippedProposals=false&circleciRepo=&evaluate=true&fileSize=false&lineWrap=false&presets=es2015%2Creact%2Cstage-0&prettier=false&targets=&version=7.0.0-beta.2%2Bpr.6335&envVersion=) of this feature.
 
 ```js
 // Basic Usage
