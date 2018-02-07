@@ -189,7 +189,6 @@ Current debates:
 ```js
 // Basic Usage
 x |> f     //-->   f(x)
-x |> f(y)  //-->   f(x)(y)
 x |> f($)  //-->   f(x)
 
 x |> f(y)     //-->   f(y)(x)
