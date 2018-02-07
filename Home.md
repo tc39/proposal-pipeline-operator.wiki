@@ -17,7 +17,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 
 ## Proposal 1: F-sharp Style
 
-The F-sharp style `|>` invokes the right-hand side with the evaluated result of the left. It also has been called implicit call style and tacit style / point-free style.
+The F-sharp style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style.
 
 ```js
 // Basic Usage
@@ -67,7 +67,7 @@ Current debates:
 
 ## Proposal 2: Hack Style
 
-The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](../../issues/84). It has also been called binding style, placeholder style, and parameterized style.
+The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](../../issues/84). It has also been called "binding", "placeholder", and "parameterized" style.
 
 ```js
 // Basic Usage
