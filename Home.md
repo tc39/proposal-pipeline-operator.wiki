@@ -17,7 +17,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 
 ## Proposal 1: F-sharp Style
 
-The F-sharp style `|>` invokes the right-hand side with the evaluated result of the left. It also has been called call style and tacit style / point-free style.
+The F-sharp style `|>` invokes the right-hand side with the evaluated result of the left. It also has been called implicit call style and tacit style / point-free style.
 
 ```js
 // Basic Usage
