@@ -21,7 +21,7 @@ The F-Sharp style `|>` invokes the right-hand side with the evaluated result of 
 
 As of 2018-02-07, F-Sharp style is the closest match to both:
 * The current state of this proposal's specification.
-* The current [babel implementation](https://babeljs.io/repl/build/5099/#?babili=false&browsers=&build=&builtIns=false&code_lz=MYewdgzgLgBAhgEwTAvDAHqgfDAntjGAajwChTRJYoALAJwFMHUYAmGAHx0QQAoBGAJSkgA&debug=false&forceAllTransforms=false&shippedProposals=false&circleciRepo=&evaluate=true&fileSize=false&lineWrap=false&presets=es2015%2Creact%2Cstage-0&prettier=false&targets=&version=7.0.0-beta.2%2Bpr.6335&envVersion=) of this feature.
+* The current [babel implementation](https://babeljs.io/repl/build/5099/#?babili=false&browsers=&build=&builtIns=false&code_lz=MYewdgzgLgBAhgEwTAvDAHqgfDAntjGAajwChTRJYoALAJwFMHUYAmGAHx0QQAoBGAJSkgA&debug=false&forceAllTransforms=false&shippedProposals=false&circleciRepo=&evaluate=true&fileSize=false&lineWrap=false&presets=es2015%2Creact%2Cstage-0&prettier=false&targets=&version=7.0.0-beta.2%2Bpr.6335&envVersion=) of this operator.
 
 ```js
 // Basic Usage
