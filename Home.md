@@ -15,9 +15,9 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - **Nice to have?:** Able to `yield` or `yield *` in the middle of a pipeline
 - **Nice to have:** Other arbitrary expressions (arithmetic operations, array/object literals, etc.)
 
-## <span id=proposal-1-f-sharp-style></span> Proposal 1: F-Sharp (F#) Style Only
+## <span id=proposal-1-f-sharp-style></span>Proposal 1: F-Sharp Style Only
 
-The F-Sharp style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style.
+The F-Sharp (F# / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style. Proposal 1 is specifically for F-Sharp style **only**, modulo some possible minor enhancements.
 
 As of 2018-02-07, F-Sharp style is the closest match to both:
 * The current state of the actual [Pipeline Operator proposal](https://github.com/tc39/proposal-pipeline-operator).
@@ -69,9 +69,9 @@ Current debates:
   - No currently proposed solutions.
 - Just like with `await`, arrow functions cannot handle `yield` and `yield *`. Should F-sharp style also have syntax for `yield` and `yield *` expressions? See [issue #90](https://github.com/tc39/proposal-pipeline-operator/issues/90).
 
-## <span id=proposal-2-hack-style></span> Proposal 2: Hack Style Only
+## <span id=proposal-2-hack-style></span>Proposal 2: Hack Style Only
 
-The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](../../issues/84). It has also been called "binding", "placeholder", and "parameterized" style.
+The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](../../issues/84). It has also been called "binding", "placeholder", and "parameterized" style. Proposal 2 is specifically for Hack style **only**, modulo some possible minor enhancements.
 
 ```js
 // Basic Usage
