@@ -65,43 +65,45 @@ Current debates:
 - Are arrow functions too verbose for 2+ arity functions?
   - Potential solution: [Partial application proposal](https://github.com/rbuckton/proposal-partial-application)
   - Potential solution: Hack-style placeholders ([Proposal 3: Split Mix](#proposal-3-split-mix) and [Proposal 4: Smart Mix](#proposal-4-smart-mix))
-- Are arrow functions verbose for arbitrary expressions?
-  - No currently proposed solutions.
+- Are arrow functions too verbose for arbitrary expressions?
+  - No currently proposed solutions except pre-creating functions for those expressions.
 - Just like with `await`, arrow functions cannot handle `yield` and `yield *`. Should F-sharp style also have syntax for `yield` and `yield *` expressions? See [issue #90](https://github.com/tc39/proposal-pipeline-operator/issues/90).
 
 ## Proposal 2: Hack Style Only
 
 The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](../../issues/84). It has also been called "binding", "placeholder", and "parameterized" style. Proposal 2 is specifically for Hack style **only**, modulo some possible minor enhancements; Proposals 3 and 4 also have Hack Style.
 
+These examples use `■` as the placeholder for illustration only; what exact token it is is under debate. See [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91).
+
 ```js
 // Basic Usage
-x |> f($)     //-->   f(x)
-x |> f(y)($)  //-->   f(y)(x)
+x |> f(■)     //-->   f(x)
+x |> f(y)(■)  //-->   f(y)(x)
 x |> f        //-->   Syntax Error
 
 // 2+ Arity Usage
-x |> f($,10)   //-->  f(x,10)
+x |> f(■,10)   //-->  f(x,10)
 
 // Async Solution (Note this would not require special casing)
-x |> await f($)          //-->  await f(x)
-x |> await f($) |> g($)  //-->  g(await f(x))
+x |> await f(■)          //-->  await f(x)
+x |> await f(■) |> g(■)  //-->  g(await f(x))
 
 // Arbitrary Expressions
-f(x) |> $.data           //-->  f(x).data
-f(x) |> $[$.length-1]    //-->  let temp=f(x), temp[temp.length-1]
-f(x) |> { result: $ }    //-->  { result: f(x) }
+f(x) |> ■.data           //-->  f(x).data
+f(x) |> ■[■.length-1]    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |> { result: ■ }    //-->  { result: f(x) }
 
 // Complex Example
 anArray
-  |> pickEveryN($, 2)
-  |> $.filter(...)
-  |> makeQuery($)
-  |> await readDB($, config)
-  |> extractRemoteUrl($)
-  |> fetch($)
-  |> await $
-  |> parse($)
-  |> console.log($);
+  |> pickEveryN(■, 2)
+  |> ■.filter(...)
+  |> makeQuery(■)
+  |> await readDB(■, config)
+  |> extractRemoteUrl(■)
+  |> fetch(■)
+  |> await ■
+  |> parse(■)
+  |> console.log(■);
 ```
 
 Characteristics:
@@ -114,21 +116,20 @@ Characteristics:
 
 Current debates:
 
-- Is `$` a bad choice?
-  - **Pro:** It's a valid identifier and looks like what it behaves like: a variable.
-  - **Con:** It's a valid identifier and could clash with common libraries like jQuery.
-- Should an operator be used instead of `$` ?
-  - `?` was original proposal, but due to arbitrary expressions it gets too confusing with the [optional chaining](https://github.com/TC39/proposal-optional-chaining) and [nullish coalescing](https://github.com/tc39/proposal-nullish-coalescing) proposals.
-  - `^^`, `><`, and `%%` have also been proposed.
-  - [`<>` would conflict with JSX and E4X](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349).
+
+- What should the placeholder (`■` above) be?
+  - A summary table of the bikeshedded possibilities is in [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91).
+
 - How should nested pipelines work?
-  - [To summarize](https://github.com/tc39/proposal-pipeline-operator/issues/84#issuecomment-360681313): Ban nested pipelines or allow full variable scoping & shadowing behavior?
-- Is this proposal's behavior too difficult to teach?
+  - Ban nested pipelines or allow full variable scoping & shadowing behavior?
+  - [This comment in issue #84](https://github.com/tc39/proposal-pipeline-operator/issues/84#issuecomment-360681313).
+
 - Should an additional operator be added to appease curried function use?
   - `|>>` would behave like the F-sharp style proposal
   - Or `|>` could be F-sharp style while `|:` or something else would be Hack style
   - See [Proposal 3: Split Mix](#proposal-3-split-mix)
-- [Should right-hand expressions with no placeholders be a syntax error?](https://github.com/tc39/proposal-pipeline-operator/issues/84#issuecomment-362767598) Does not apply to mix proposals
+
+- [Should right-hand expressions with no placeholders be a syntax error?](https://github.com/tc39/proposal-pipeline-operator/issues/84#issuecomment-362767598)
 
 ## Proposal 3: Split Mix
 
@@ -142,32 +143,32 @@ Split mix proposes:
 ```js
 // Basic Usage
 x |> f     //-->   f(x)
-x |: f($)  //-->   f(x)
+x |: f(■)  //-->   f(x)
 
 x |> f(y)     //-->   f(y)(x)
-x |: f(y)($)  //-->   Syntax Error
+x |: f(y)(■)  //-->   Syntax Error
 
 // 2+ Arity Usage
-x |: f($,10)   //-->  f(x,10)
+x |: f(■,10)   //-->  f(x,10)
 
 // Async Solution (Note this would not require special casing)
-x |: await f($)       //-->  await f(x)
-x |: await f($) |> g  //-->  g(await f(x))
+x |: await f(■)       //-->  await f(x)
+x |: await f(■) |> g  //-->  g(await f(x))
 
 // Arbitrary Expressions
-f(x) |: $.data           //-->  f(x).data
-f(x) |: $[$.length-1]    //-->  let temp=f(x), temp[temp.length-1]
-f(x) |: { result: $ }    //-->  { result: f(x) }
+f(x) |: ■.data           //-->  f(x).data
+f(x) |: ■[■.length-1]    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |: { result: ■ }    //-->  { result: f(x) }
 
 // Complex Example
 anArray
-  |: pickEveryN($, 2)
-  |: $.filter(...)
+  |: pickEveryN(■, 2)
+  |: ■.filter(...)
   |> makeQuery
-  |: await readDB($, config)
+  |: await readDB(■, config)
   |> extractRemoteUrl
   |> fetch
-  |: await $
+  |: await ■
   |> parse
   |> console.log;
 ```
@@ -193,32 +194,32 @@ Current debates:
 ```js
 // Basic Usage
 x |> f     //-->   f(x)
-x |> f($)  //-->   f(x)
+x |> f(■)  //-->   f(x)
 
 x |> f(y)     //-->   f(y)(x)
-x |> f(y)($)  //-->   f(y)(x)
+x |> f(y)(■)  //-->   f(y)(x)
 
 // 2+ Arity Usage
-x |> f($,10)   //-->  f(x,10)
+x |> f(■,10)   //-->  f(x,10)
 
 // Async Solution (Note this would not require special casing)
-x |> await f($)       //-->  await f(x)
-x |> await f($) |> g  //-->  g(await f(x))
+x |> await f(■)       //-->  await f(x)
+x |> await f(■) |> g  //-->  g(await f(x))
 
 // Arbitrary Expressions
-f(x) |> $.data           //-->  f(x).data
-f(x) |> $[$.length-1]    //-->  let temp=f(x), temp[temp.length-1]
-f(x) |> { result: $ }    //-->  { result: f(x) }
+f(x) |> ■.data           //-->  f(x).data
+f(x) |> ■[■.length-1]    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |> { result: ■ }    //-->  { result: f(x) }
 
 // Complex Example
 anArray
-  |> pickEveryN($, 2)
-  |> $.filter(...)
+  |> pickEveryN(■, 2)
+  |> ■.filter(...)
   |> makeQuery
-  |> await readDB($, config)
+  |> await readDB(■, config)
   |> extractRemoteUrl
   |> fetch
-  |> await $
+  |> await ■
   |> parse
   |> console.log;
 ```
