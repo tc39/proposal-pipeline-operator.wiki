@@ -56,9 +56,9 @@ anArray
 
 Characteristics:
 
-  - Potentially the conceptually simplest proposal.
-  - `|> await` seems to be a good async solution
-  - Works great with unary and curried functions, but not very ergonomic (without an added solution) for anything else: object/array literals, arithmetic operations, `yield`/`yield *` expressions
+- Potentially the conceptually simplest proposal, especially if only sync function calls are handled
+- `|> await` may be a good solution for async
+- Works great with unary and curried functions, but not ergonomic (without an added solution) for anything else: object/array literals, arithmetic operations, `yield`/`yield *` expressions
 
 Current debates:
 
