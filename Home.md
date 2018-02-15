@@ -2,8 +2,8 @@
 
 The threads are becoming unwieldy, so here's the current status of the pipeline proposals.
 
-- [Proposal 1: F-sharp Style Only](#proposal-1-f-sharp-style)
-- [Proposal 2: Hack Style Only](#proposal-2-hack-style)
+- [Proposal 1: F-sharp Style Only](#proposal-1-f-sharp-style-only)
+- [Proposal 2: Hack Style Only](#proposal-2-hack-style-only)
 - [Proposal 3: Split Mix](#proposal-3-split-mix)
 - [Proposal 4: Smart Mix](#proposal-4-smart-mix)
 
