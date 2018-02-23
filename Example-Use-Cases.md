@@ -1,4 +1,4 @@
-An unsorted, incomplete list of real-world use cases, for each of the [four pipeline proposals](..).
+An unsorted, incomplete list of real-world use cases, for each of the [four pipeline proposals](.).
 
 ## Proposal 1: F-sharp Style Only
 
