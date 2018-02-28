@@ -71,7 +71,7 @@ Current debates:
 
 ## Proposal 2: Hack Style Only
 
-The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](../../issues/84). It has also been called "binding", "placeholder", and "parameterized" style. Proposal 2 is specifically for Hack style **only**, modulo some possible minor enhancements; Proposals 3 and 4 also have Hack Style.
+The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](https://github.com/tc39/proposal-pipeline-operator/issues/84). It has also been called "binding", "placeholder", and "parameterized" style. Proposal 2 is specifically for Hack style **only**, modulo some possible minor enhancements; Proposals 3 and 4 also have Hack Style.
 
 These examples use `■` as the placeholder for illustration only; what exact token it is is under debate. See [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91).
 
@@ -112,7 +112,7 @@ Characteristics:
 - Works great for 2+ arity functions and arbitrary expressions (including `await`, `yield`, and `yield *`)
 - Use with unary functions is not bad, but not the best either
 - Not as ergonomic as F-sharp style for curried functions
-- Depending on chosen placeholder token ([issue #91](../../issues/91)), may or may not be incompatible with the [partial application proposal](https://github.com/rbuckton/proposal-partial-application)
+- Depending on chosen placeholder token ([issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91)), may or may not be incompatible with the [partial application proposal](https://github.com/rbuckton/proposal-partial-application)
 
 Current debates:
 
@@ -133,7 +133,7 @@ Current debates:
 
 ## Proposal 3: Split Mix
 
-Since both F-sharp and Hack style proposals have desirable properties, it's worth considering proposals that mix them together in a cohesive manner. Discussed in [issue #89](../../issues/89); previously discussed in [issue #75](../../issues/75) and [issue #84](../../issues/84).
+Since both F-sharp and Hack style proposals have desirable properties, it's worth considering proposals that mix them together in a cohesive manner. Discussed in [issue #89](https://github.com/tc39/proposal-pipeline-operator/issues/89); previously discussed in [issue #75](https://github.com/tc39/proposal-pipeline-operator/issues/75) and [issue #84](https://github.com/tc39/proposal-pipeline-operator/issues/84).
 
 Split mix proposes:
 
@@ -182,14 +182,14 @@ Current debates:
 
 - Do we really need to add two operators for pipelining?
 - What should the operators look like?
-- Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style) (see [issue #91](../../issues/91)).
+- Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style) (see [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91)).
 - Because Hack style could take care of `await`, `yield`, and `yield *`, would F-sharp style still need to have special cases for `|> await`, etc.?
 
 ## Proposal 4: Smart Mix
 
 - Combine features of the two main propals into a single operator.
 - F-sharp behavior by default, Hack behavior when placeholder is present.
-- Discussed in [issue #89](../../issues/89); first proposed in [issue #75](../../issues/75).
+- Discussed in [issue #89](https://github.com/tc39/proposal-pipeline-operator/issues/89); first proposed in [issue #75](https://github.com/tc39/proposal-pipeline-operator/issues/75).
 
 ```js
 // Basic Usage
@@ -228,12 +228,12 @@ Characteristics:
 
 - All benefits of two main proposals while avoiding their downsides
 - Only one operator required
-- Depending on chosen placeholder token, may or may not be incompatible with the [partial-application proposal](https://github.com/rbuckton/proposal-partial-application) ([issue #91](../../issues/91))
+- Depending on chosen placeholder token, may or may not be incompatible with the [partial-application proposal](https://github.com/rbuckton/proposal-partial-application) ([issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91))
 
 Current debates:
 
 - Is this behavior too confusing?
-- Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style) ([issue #91](../../issues/91)).
+- Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style) ([issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91)).
 - Same issue for unnecessity of special casing the F-sharp style `|> await`, `|> yield`, and `|> yield *` as in [Proposal 3](#proposal-3-split-mix).
 
 ## Legacy headings
