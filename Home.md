@@ -186,10 +186,17 @@ Current debates:
 - Because Hack style could take care of `await`, `yield`, and `yield *`, would F-sharp style still need to have special cases for `|> await`, etc.?
 
 ## Proposal 4: Smart Mix
+[Smart Pipelines **Explainer**](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md)\
+[Smart Pipelines **Specification**](https://jschoi.org/18/es-smart-pipelines/spec)
+
+***
 
 - Combine features of the two main propals into a single operator.
-- F-sharp behavior by default, Hack behavior when placeholder is present.
-- Discussed in [issue #89](https://github.com/tc39/proposal-pipeline-operator/issues/89); first proposed in [issue #75](https://github.com/tc39/proposal-pipeline-operator/issues/75).
+- Hack behavior by default, F-sharp behavior when body is a “simple” reference: one or more identifiers, separated by `.`, optionally preceded by `new` or `await`.
+- Early syntax error when Hack behavior does not contain a placeholder, to ensure easy distinguishability between Hack mode and F-sharp mode.
+- Method binding naturally occurs: `… |> document.querySelector |> …` is same as `… |> document.querySelector(#) |> …`.
+- A single extension could address partial application (`+> f(#, 5, 2)`), function composition (`+> f |> g |> h(#, 1) |> # + 1`), and method extraction `+> console.log`: see [Explainer](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md).
+- Discussed in [issue #100](https://github.com/tc39/proposal-pipeline-operator/issues/100); first proposed in [issue #75](https://github.com/tc39/proposal-pipeline-operator/issues/75) and [issue #89](https://github.com/tc39/proposal-pipeline-operator/issues/89).
 
 ```js
 // Basic Usage
