@@ -230,7 +230,7 @@ anArray
 
 Characteristics:
 
-- [Smart Pipelines **Explainer**](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md)\
+- [Smart Pipelines **Explainer**](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md)
 - [Smart Pipelines **Specification**](https://jschoi.org/18/es-smart-pipelines/spec)
 - All benefits of two main proposals while avoiding their downsides
 - Only one operator required
@@ -238,7 +238,7 @@ Characteristics:
 - Easy unary construction of new objects: `x |> new Foo` is `new Foo(x)` rather than `(new Foo)(x)`
 - Easy awaiting of unary function calls: `x |> await bar` is `await bar(x)` rather than `(await bar)(x)`
 - A single extension could address partial application (`+> f(#, 5, 2)`), function composition (`+> f |> g |> h(#, 1) |> # + 1`), and method extraction `+> console.log`, subsuming all those use cases
-- Leaving out the `#` in a non-bare-style such as `x |> f(1, 2)` is an early Syntax Error, preventing accidental misinterpretation of a function call as an expression
+- Leaving out the `#` in a non-bare-style such as `x |> f(1, 2)` is an early Syntax Error, preventing garden-path syntax, preventing infinitely nested lookahead, and preventing accidental misinterpretation of a function call as an expression
 - Auto-curried function-returning functions require a `(#)` at the end, e.g., `value |> filter(pred)(#)`
 - Discussed in [issue #100](https://github.com/tc39/proposal-pipeline-operator/issues/100); first proposed in [issue #75](https://github.com/tc39/proposal-pipeline-operator/issues/75) and [issue #89](https://github.com/tc39/proposal-pipeline-operator/issues/89)
 
