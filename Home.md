@@ -12,7 +12,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - **Requirement:** Easy composition of functions for immediate invocation
 - **Requirement:** Usable with any function arity
 - **Requirement:** Able to `await` in the middle of a pipeline
-- **Nice to have:** Other arbitrary expressions (method calls without binding, arithmetic operations, array/object literals, etc.)
+- **Nice to have:** Other arbitrary expressions (method calls without binding, arithmetic operations, array/object literals, new constructed objects, etc.)
 
 ## Proposal 1: F-Sharp Style Only
 
@@ -192,10 +192,7 @@ Current debates:
 
 - Combine features of the two main propals into a single operator.
 - Hack behavior by default, F-sharp behavior when body is a “simple” reference: one or more identifiers, separated by `.`, optionally preceded by `new` or `await`.
-- Early syntax error when Hack behavior does not contain a placeholder, to ensure easy distinguishability between Hack mode and F-sharp mode.
-- Method binding naturally occurs: `… |> document.querySelector |> …` is same as `… |> document.querySelector(#) |> …`.
-- A single extension could address partial application (`+> f(#, 5, 2)`), function composition (`+> f |> g |> h(#, 1) |> # + 1`), and method extraction `+> console.log`: see [Explainer](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md).
-- Discussed in [issue #100](https://github.com/tc39/proposal-pipeline-operator/issues/100); first proposed in [issue #75](https://github.com/tc39/proposal-pipeline-operator/issues/75) and [issue #89](https://github.com/tc39/proposal-pipeline-operator/issues/89).
+- Early syntax error when Hack behavior does not contain a placeholder, to ensure easy distinguishability between Hack mode and F-sharp mode (e.g., `x |> f(a, b)` is invalid and must be distinguished as `x |> f(#, a, b)`, `x |> f(a, #, b)`, `x |> f(a, b, #)`, or `x |> f(a, b)(#)`.
 
 ```js
 // Basic Usage
@@ -227,18 +224,27 @@ anArray
   |> fetch
   |> await ■
   |> parse
+  |> new User.Result
   |> console.log;
 ```
 
 Characteristics:
 
+- [Smart Pipelines **Explainer**](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md)\
+- [Smart Pipelines **Specification**](https://jschoi.org/18/es-smart-pipelines/spec)
 - All benefits of two main proposals while avoiding their downsides
 - Only one operator required
-- Depending on chosen placeholder token, may or may not be incompatible with the [partial-application proposal](https://github.com/rbuckton/proposal-partial-application) ([issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91))
+- Method binding naturally occurs: `… |> document.querySelector |> …` is same as `… |> document.querySelector(#) |> …`
+- Easy unary construction of new objects: `x |> new Foo` is `new Foo(x)` rather than `(new Foo)(x)`
+- Easy awaiting of unary function calls: `x |> await bar` is `await bar(x)` rather than `(await bar)(x)`
+- A single extension could address partial application (`+> f(#, 5, 2)`), function composition (`+> f |> g |> h(#, 1) |> # + 1`), and method extraction `+> console.log`, subsuming all those use cases
+- Leaving out the `#` in a non-bare-style such as `x |> f(1, 2)` is an early Syntax Error, preventing accidental misinterpretation of a function call as an expression
+- Auto-curried function-returning functions require a `(#)` at the end, e.g., `value |> filter(pred)(#)`
+- Discussed in [issue #100](https://github.com/tc39/proposal-pipeline-operator/issues/100); first proposed in [issue #75](https://github.com/tc39/proposal-pipeline-operator/issues/75) and [issue #89](https://github.com/tc39/proposal-pipeline-operator/issues/89)
 
 Current debates:
 
-- Is this behavior too confusing?
+- Is this behavior too confusing? Can this be mitigated with a simple-enough syntax? How may the syntax be designed to avoid footguns?
 - Same issue for placeholder token as in [Proposal 2](#proposal-2-hack-style) ([issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91)).
 - Same issue for unnecessity of special casing the F-sharp style `|> await`, `|> yield`, and `|> yield *` as in [Proposal 3](#proposal-3-split-mix).
 
