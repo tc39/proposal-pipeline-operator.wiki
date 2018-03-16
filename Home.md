@@ -15,7 +15,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - **Requirement:** Able to `await` in the middle of a pipeline
 - **Nice to have:** Other arbitrary expressions (method calls without binding, arithmetic operations, array/object literals, new constructed objects, etc.)
 
-## Proposal 0: Original / Minimal Proposal
+## Proposal 0: Original Minimal Proposal
 [TO DO]
 
 Characteristics:
