@@ -2,6 +2,7 @@
 
 The threads are becoming unwieldy, so here's the current status of the pipeline proposals.
 
+- [Proposal 0: Original / Minimal Proposal](#proposal-0-original-minimal-proposal)
 - [Proposal 1: F-sharp Style Only](#proposal-1-f-sharp-style-only)
 - [Proposal 2: Hack Style Only](#proposal-2-hack-style-only)
 - [Proposal 3: Split Mix](#proposal-3-split-mix)
@@ -14,13 +15,23 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - **Requirement:** Able to `await` in the middle of a pipeline
 - **Nice to have:** Other arbitrary expressions (method calls without binding, arithmetic operations, array/object literals, new constructed objects, etc.)
 
+## Proposal 0: Original / Minimal Proposal
+[TO DO]
+
+Characteristics:
+
+- Potentially the conceptually simplest proposal
+- Only sync unary function calls are handled
+- Does not handle async calls (that is, `await`)
+- Makes unary function calls especially terse (including for curried functions), but not ergonomic (without an added solution) for anything else: object/array literals, arithmetic operations, `yield`/`yield *` expressions
+
+Current debates:
+
+[TO DO]
+
 ## Proposal 1: F-Sharp Style Only
 
 The F-Sharp (F# / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style. Proposal 1 is specifically for F-Sharp style **only**, modulo some possible minor enhancements; Proposals 3 and 4 also include F-Sharp style.
-
-As of 2018-02-07, F-Sharp style is the closest match to both:
-* The current state of the actual [Pipeline Operator proposal](https://github.com/tc39/proposal-pipeline-operator).
-* The current [babel implementation](https://babeljs.io/repl/build/5099/#?babili=false&browsers=&build=&builtIns=false&code_lz=MYewdgzgLgBAhgEwTAvDAHqgfDAntjGAajwChTRJYoALAJwFMHUYAmGAHx0QQAoBGAJSkgA&debug=false&forceAllTransforms=false&shippedProposals=false&circleciRepo=&evaluate=true&fileSize=false&lineWrap=false&presets=es2015%2Creact%2Cstage-0&prettier=false&targets=&version=7.0.0-beta.2%2Bpr.6335&envVersion=) of this operator.
 
 ```js
 // Basic Usage
@@ -55,9 +66,9 @@ anArray
 
 Characteristics:
 
-- Potentially the conceptually simplest proposal, especially if only sync function calls are handled
-- `|> await` may be a good solution for async
-- Works great with unary and curried functions, but not ergonomic (without an added solution) for anything else: object/array literals, arithmetic operations, `yield`/`yield *` expressions
+- Offers a special bare `|> await` form as a solution for async
+- May or may not require arrow function with parentheses
+- Makes unary and curried functions especially terse, but not ergonomic (without an added solution) for anything else: object/array literals, arithmetic operations, `yield`/`yield *` expressions
 
 Current debates:
 
