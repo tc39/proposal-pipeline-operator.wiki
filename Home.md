@@ -212,7 +212,7 @@ Current debates:
 
 - Combine features of the two main propals into a single operator.
 - Hack behavior by default, F-sharp behavior when body is a “simple” reference: one or more identifiers, separated by `.`, optionally preceded by `new` or `await`.
-- Early syntax error when Hack behavior does not contain a placeholder, to ensure easy distinguishability between Hack mode and F-sharp mode (e.g., `x |> f(a, b)` is invalid and must be distinguished as `x |> f(#, a, b)`, `x |> f(a, #, b)`, `x |> f(a, b, #)`, or `x |> f(a, b)(#)`.
+- Early syntax error when Hack behavior does not contain a placeholder, to ensure easy distinguishability between Hack mode and F-sharp mode (e.g., `x |> f(a, b)` is invalid and must be distinguished as `x |> f(■, a, b)`, `x |> f(a, ■, b)`, `x |> f(a, b, ■)`, or `x |> f(a, b)(■)`.
 
 ```js
 // Basic Usage
