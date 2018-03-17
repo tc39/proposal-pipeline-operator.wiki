@@ -13,10 +13,17 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - **Requirement:** Easy composition of functions for immediate invocation
 - **Requirement:** Usable with any function arity
 - **Requirement:** Able to `await` in the middle of a pipeline
-- **Nice to have:** Other arbitrary expressions (method calls without binding, arithmetic operations, array/object literals, new constructed objects, etc.)
+- **Requirement:** Method calls without binding
+- **Nice to have:** Other arbitrary expressions (arithmetic operations, array/object literals, new constructed objects, etc.)
+
+| Proposal | `x \|> await` | `x \|> (await)` |
+| --- | --- | --- |
+| Original/minimal proposal (F# only) | Early Syntax Error | `(await)(x)` |
+| Proposal 1 (F# only + await) | `await x` | `(await)(x)` |
+| Proposal 4 (smart) | Early Syntax Error | Early Syntax Error |
 
 ## Proposal 0: Original Minimal Proposal
-[TO DO]
+The F-Sharp (F# / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style. Proposal 0 is specifically for F-Sharp style **only**. [Proposal 1](#proposal-1-f-sharp-style-only-with-await) *also* includes F-Sharp style only *but* also includes a special `await` form. [Proposal 3](#proposal-3-split-mix) and [Proposal 4](#proposal-4-smart-mix) *also* include F-Sharp style *but mix* it with Hack style.
 
 Characteristics:
 
@@ -24,14 +31,15 @@ Characteristics:
 - Only sync unary function calls are handled
 - Does not handle async calls (that is, `await`)
 - Makes unary function calls especially terse (including for curried functions), but not ergonomic (without an added solution) for anything else: object/array literals, arithmetic operations, `yield`/`yield *` expressions
+- [TODO: Early error for bare `await`]
 
 Current debates:
 
 [TO DO]
 
-## Proposal 1: F-Sharp Style Only
+## Proposal 1: F-Sharp Style Only with `await`
 
-The F-Sharp (F# / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style. Proposal 1 is specifically for F-Sharp style **only**, modulo some possible minor enhancements; Proposals 3 and 4 also include F-Sharp style.
+The F-Sharp (F# / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style. Proposal 1 is specifically for F-Sharp style only **along with** a special syntax for `await`. [Proposal 0] is similar **except** it forbids `await` in its RHS. [Proposal 3](#proposal-3-split-mix) and [Proposal 4](#proposal-4-smart-mix) *also* include F-Sharp style **but mix** it with Hack style, and they also handle `await` using that Hack style rather than a special case.
 
 ```js
 // Basic Usage
@@ -262,7 +270,10 @@ Current debates:
 ## Legacy headings
 
 ### Proposal 1: F-Sharp Style
-This heading is the old name of [Proposal 1: F-sharp Style Only](#proposal-1-f-sharp-style-only).
+This heading is the old name of [Proposal 1: F-sharp Style Only](#proposal-1-f-sharp-style-only-with-await).
+
+### Proposal 1: F-Sharp Style Only
+This heading is the old name of [Proposal 1: F-sharp Style Only with `await`](#proposal-1-f-sharp-style-only-with-await).
 
 ### Proposal 2: Hack Style
 This heading is the old name of [Proposal 2: Hack Style Only](#proposal-2-hack-style-only).
