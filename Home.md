@@ -18,7 +18,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 
 ## Summary
 | Proposal | Original/minimal proposal (F# only) | Proposal 1 (F# only + await) | Proposal 4 (smart) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | `x \|> o.p` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
 | `x \|> (o.p)` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
 | `x \|> await` | Early Syntax Error | `await x` | Early Syntax Error (use `x \|> await ■`)
