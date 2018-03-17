@@ -21,7 +21,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 | --- | --- | --- | --- | --- |
 | Original/minimal proposal (F# only) | `o.p(x)` | `o.p(x)` | Early Syntax Error | `(await)(x)` |
 | Proposal 1 (F# only + await) | `o.p(x)` | `o.p(x)` | `await x` | `(await)(x)` |
-| Proposal 4 (smart) | `o.p(x)` | `o.p(x)` | Early Syntax Error (use `x |> await ■`) | Early Syntax Error (use `await ■`) |
+| Proposal 4 (smart) | `o.p(x)` | `o.p(x)` | Early Syntax Error (use `x \|> await ■`) | Early Syntax Error (use `x \|> await ■`) |
 
 ## Proposal 0: Original Minimal Proposal
 The F-Sharp (F# / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style. Proposal 0 is specifically for F-Sharp style **only**. [Proposal 1](#proposal-1-f-sharp-style-only-with-await) *also* includes F-Sharp style only *but* also includes a special `await` form. [Proposal 3](#proposal-3-split-mix) and [Proposal 4](#proposal-4-smart-mix) *also* include F-Sharp style *but mix* it with Hack style.
