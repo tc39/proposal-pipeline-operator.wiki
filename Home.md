@@ -17,7 +17,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - **Nice to have:** Other arbitrary expressions (arithmetic operations, array/object literals, new constructed objects, etc.)
 
 ## Summary
-| Proposal | Original/minimal proposal (F# only) | Proposal 1 (F# only + await) | Proposal 4 (smart) |
+| Proposal | Original/minimal proposal (F# only) | Proposal 1 (F# only + await) | Proposal 4 ([smart pipelines](https://github.com/js-choi/proposal-smart-pipelines/)) |
 | --- | --- | --- | --- |
 | `x \|> o.p` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
 | `x \|> (o.p)` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
