@@ -22,8 +22,8 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 | `x \|> o.p` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
 | `x \|> (o.p)` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
 | `x \|> o.p(y)` | `o.p(x)(y)` | `o.p(x)(y)` | Early Syntax Error: Use `x \|> f(y, ■)`, `x \|> f(■, y)`, or `x \|> f(y)(■)` |
-| `x \|> await` | Early Syntax Error: `await` not supported | `await x` | Early Syntax Error: Use `x \|> await ■` |
-| `x \|> (await)` | `(await)(x)`? | `(await)(x)` | Early Syntax Error: Use `x \|> await ■` |
+| `x \|> await` | Early Syntax Error: `await` not supported | `await x`: await the value `x` | Early Syntax Error: Use `x \|> await ■` |
+| `x \|> (await)` | `(await)(x)`? | `(await)(x)` – Syntax Error: Unexpected `)` | Early Syntax Error: Use `x \|> await ■` |
 | `x \|> () => y` | Early Syntax Error: Use `x \|> (() => y)` instead | Undecided | Early Syntax Error: Use `x \|> (() => y)(■)` or `x \|> (() => ■)` |
 | `x \|> (() => y)` | `(() => y)(x)` | `(() => y)(x)` | Early Syntax Error: Use `x \|> (() => y)(■)` or `x \|> (() => ■)` |
 
