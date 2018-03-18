@@ -21,8 +21,11 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 | --- | --- | --- | --- |
 | `x \|> o.p` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
 | `x \|> (o.p)` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
-| `x \|> await` | Early Syntax Error | `await x` | Early Syntax Error (use `x \|> await ■`)
+| `x \|> o.p(y)` | `o.p(x)(y)` | `o.p(x)` | Early Syntax Error (use `x \|> f(y, ■)`, `x \|> f(■, y)`, or `x \|> f(y)(■)`, ) |
+| `x \|> await` | Early Syntax Error | `await x` | Early Syntax Error (use `x \|> await ■`) |
 | `x \|> (await)` | `(await)(x)`? | `(await)(x)` | Early Syntax Error (use `x \|> await ■`) |
+| `x \|> () => y` | Early Syntax Error | Undecided | Early Syntax Error (use `x \|> (() => y)(#) or `x \|> (() => #)`) |
+| `x \|> (() => y)` | (() => y)(x) | (() => y)(x) | Early Syntax Error |
 
 ## Proposal 0: Original Minimal Proposal
 The F-Sharp (F# / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style. Proposal 0 is specifically for F-Sharp style **only**. [Proposal 1](#proposal-1-f-sharp-style-only-with-await) *also* includes F-Sharp style only *but* also includes a special `await` form. [Proposal 3](#proposal-3-split-mix) and [Proposal 4](#proposal-4-smart-mix) *also* include F-Sharp style *but mix* it with Hack style.
