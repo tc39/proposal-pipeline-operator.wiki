@@ -21,7 +21,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 | --- | --- | --- | --- |
 | `x \|> o.p` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
 | `x \|> (o.p)` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
-| `x \|> o.p(y)` | `o.p(x)(y)` | `o.p(x)` | Early Syntax Error (use `x \|> f(y, ■)`, `x \|> f(■, y)`, or `x \|> f(y)(■)`, ) |
+| `x \|> o.p(y)` | `o.p(x)(y)` | `o.p(x)(y)` | Early Syntax Error (use `x \|> f(y, ■)`, `x \|> f(■, y)`, or `x \|> f(y)(■)`) |
 | `x \|> await` | Early Syntax Error | `await x` | Early Syntax Error (use `x \|> await ■`) |
 | `x \|> (await)` | `(await)(x)`? | `(await)(x)` | Early Syntax Error (use `x \|> await ■`) |
 | `x \|> () => y` | Early Syntax Error | Undecided | Early Syntax Error (use `x \|> (() => y)(#) or `x \|> (() => #)`) |
