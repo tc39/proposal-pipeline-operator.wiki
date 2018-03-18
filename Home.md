@@ -8,6 +8,8 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - [Proposal 3: Split Mix](#proposal-3-split-mix)
 - [Proposal 4: Smart Mix](#proposal-4-smart-mix)
 
+- [2018-03-20 TC39 Presentation](https://docs.google.com/presentation/d/1eFFRK1wLIazIuK0F6fY974OIDvvWXS890XAMB59PUBA/edit?ts=5aa931f1#slide=id.g34fce93f9f_0_208)
+
 ## Goals
 
 - **Requirement:** Easy composition of functions for immediate invocation
@@ -36,11 +38,10 @@ Characteristics:
 - Only sync unary function calls are handled
 - Does not handle async calls (that is, `await`)
 - Makes unary function calls especially terse (including for curried functions), but not ergonomic (without an added solution) for anything else: object/array literals, arithmetic operations, `yield`/`yield *` expressions
-- [TODO: Early error for bare `await`]
 
 Current debates:
 
-[TO DO]
+- See [2018-03-20 TC39 Presentation](https://docs.google.com/presentation/d/1eFFRK1wLIazIuK0F6fY974OIDvvWXS890XAMB59PUBA/edit?ts=5aa931f1#slide=id.g34fce93f9f_0_208)
 
 ## Proposal 1: F-Sharp Style Only with `await`
 
