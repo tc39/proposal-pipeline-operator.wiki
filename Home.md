@@ -24,15 +24,15 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 | Proposal | Original/minimal proposal (F# only) | Proposal 1 (F# only + await) | Proposal 4 ([smart pipelines](https://github.com/js-choi/proposal-smart-pipelines/)) |
 | --- | --- | --- | --- |
 | `x \|> o.p` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
-| `x \|> (o.p)` | `o.p(x)` | `o.p(x)` | Early Syntax Error: Use<br> `x \|> o.p` or<br>`x \|> (o.p)(■)` |
-| `x \|> o.p(y)` | `o.p(x)(y)` | `o.p(x)(y)` | Early Syntax Error: Use<br> `x \|> f(y, ■)`,<br>`x \|> f(■, y)`, or<br>`x \|> f(y)(■)` |
-| `x \|> await` | Early Syntax Error: `await` not supported | `await x`: await the value `x` | Early Syntax Error: Use<br> `x \|> await ■` |
-| `x \|> (await)` | `(await)(x)` – Syntax Error: Unexpected `)` | `(await)(x)` – Syntax Error: Unexpected `)` | Early Syntax Error: Use<br> `x \|> await ■` |
-| `x \|> await o.p` | Syntax Error: `await` not supported | `(await o.p)(x)` | Early Syntax Error: Use<br> `x \|> await o.p(■)` or<br>`x \|> (await o.p)(■)` |
-| `x \|> (await o.p)` | Syntax Error: `await` not supported | `(await o.p)(x)` | Early Syntax Error: Use<br> `x \|> await o.p(■)` or<br>`x \|> (await o.p)(■)` |
-| `x \|> await o.p(y)` | Syntax Error: `await` not supported | `(await o.p(y))(x)` | Early Syntax Error: Use<br> `x \|> await o.p(y, ■)`,<br>`x \|> await o.p(■, y)`,<br>`x \|> await o.p(y)(■)`,<br>`x \|> (await o.p(y))(■)`,<br>`x \|> (await o.p)(■)`, or<br>`x \|> await ■` |
-| `x \|> () => y` | Early Syntax Error: Use<br> `x \|> (() => y)` instead | Undecided | Early Syntax Error: Use<br> `x \|> (() => y)(■)` or<br>`x \|> (() => ■)` |
-| `x \|> (() => y)` | `(() => y)(x)` | `(() => y)(x)` | Early Syntax Error: Use<br> `x \|> (() => y)(■)` or<br>`x \|> (() => ■)` |
+| `x \|> (o.p)` | `o.p(x)` | `o.p(x)` | Early Syntax Error: Use<br> `x \|> o.p` or<br>`x \|> (o.p)(#)` |
+| `x \|> o.p(y)` | `o.p(x)(y)` | `o.p(x)(y)` | Early Syntax Error: Use<br> `x \|> f(y, #)`,<br>`x \|> f(#, y)`, or<br>`x \|> f(y)(#)` |
+| `x \|> await` | Early Syntax Error: `await` not supported | `await x`: await the value `x` | Early Syntax Error: Use<br> `x \|> await #` |
+| `x \|> (await)` | `(await)(x)` – Syntax Error: Unexpected `)` | `(await)(x)` – Syntax Error: Unexpected `)` | Early Syntax Error: Use<br> `x \|> await #` |
+| `x \|> await o.p` | Syntax Error: `await` not supported | `(await o.p)(x)` | Early Syntax Error: Use<br> `x \|> await o.p(#)` or<br>`x \|> (await o.p)(#)` |
+| `x \|> (await o.p)` | Syntax Error: `await` not supported | `(await o.p)(x)` | Early Syntax Error: Use<br> `x \|> await o.p(#)` or<br>`x \|> (await o.p)(#)` |
+| `x \|> await o.p(y)` | Syntax Error: `await` not supported | `(await o.p(y))(x)` | Early Syntax Error: Use<br> `x \|> await o.p(y, #)`,<br>`x \|> await o.p(#, y)`,<br>`x \|> await o.p(y)(#)`,<br>`x \|> (await o.p(y))(#)`,<br>`x \|> (await o.p)(#)`, or<br>`x \|> await #` |
+| `x \|> () => y` | Early Syntax Error: Use<br> `x \|> (() => y)` instead | Undecided | Early Syntax Error: Use<br> `x \|> (() => y)(#)` or<br>`x \|> (() => #)` |
+| `x \|> (() => y)` | `(() => y)(x)` | `(() => y)(x)` | Early Syntax Error: Use<br> `x \|> (() => y)(#)` or<br>`x \|> (() => #)` |
 
 ## Proposal 0: Original Minimal Proposal
 The F-Sharp (F# / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style. Proposal 0 is specifically for F-Sharp style **only**. [Proposal 1](#proposal-1-f-sharp-style-only-with-await) *also* includes F-Sharp style only *but* also includes a special `await` form. [Proposal 3](#proposal-3-split-mix) and [Proposal 4](#proposal-4-smart-mix) *also* include F-Sharp style *but mix* it with Hack style.
@@ -102,37 +102,37 @@ Current debates:
 
 The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](https://github.com/tc39/proposal-pipeline-operator/issues/84). It has also been called "binding", "placeholder", and "parameterized" style. Proposal 2 is specifically for Hack style **only**, modulo some possible minor enhancements; Proposals 3 and 4 also have Hack Style.
 
-These examples use `■` as the placeholder for illustration only; what exact token it is is under debate. See [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91).
+These examples use `#` as the placeholder for illustration only; what exact token it is is under debate. Previous versions of this page also used `■` instead of `#` for illustrative purposes. See [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91).
 
 ```js
 // Basic Usage
-x |> f(■)     //-->   f(x)
-x |> f(y)(■)  //-->   f(y)(x)
+x |> f(#)     //-->   f(x)
+x |> f(y)(#)  //-->   f(y)(x)
 x |> f        //-->   Syntax Error
 
 // 2+ Arity Usage
-x |> f(■,10)   //-->  f(x,10)
+x |> f(#,10)   //-->  f(x,10)
 
 // Async Solution (Note this would not require special casing)
-x |> await f(■)          //-->  await f(x)
-x |> await f(■) |> g(■)  //-->  g(await f(x))
+x |> await f(#)          //-->  await f(x)
+x |> await f(#) |> g(#)  //-->  g(await f(x))
 
 // Arbitrary Expressions
-f(x) |> ■.data           //-->  f(x).data
-f(x) |> ■[■.length-1]    //-->  let temp=f(x), temp[temp.length-1]
-f(x) |> { result: ■ }    //-->  { result: f(x) }
+f(x) |> #.data           //-->  f(x).data
+f(x) |> #[#.length-1]    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |> { result: # }    //-->  { result: f(x) }
 
 // Complex Example
 anArray
-  |> pickEveryN(■, 2)
-  |> ■.filter(...)
-  |> makeQuery(■)
-  |> await readDB(■, config)
-  |> extractRemoteUrl(■)
-  |> fetch(■)
-  |> await ■
-  |> parse(■)
-  |> console.log(■);
+  |> pickEveryN(#, 2)
+  |> #.filter(...)
+  |> makeQuery(#)
+  |> await readDB(#, config)
+  |> extractRemoteUrl(#)
+  |> fetch(#)
+  |> await #
+  |> parse(#)
+  |> console.log(#);
 ```
 
 Characteristics:
@@ -146,7 +146,7 @@ Characteristics:
 Current debates:
 
 
-- What should the placeholder (`■` above) be?
+- What should the placeholder (`#` above) be?
   - A summary table of the bikeshedded possibilities is in [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91).
 
 - How should nested pipelines work?
@@ -172,32 +172,32 @@ Split mix proposes:
 ```js
 // Basic Usage
 x |> f     //-->   f(x)
-x |: f(■)  //-->   f(x)
+x |: f(#)  //-->   f(x)
 
 x |> f(y)     //-->   f(y)(x)
-x |: f(y)(■)  //-->   Syntax Error
+x |: f(y)(#)  //-->   Syntax Error
 
 // 2+ Arity Usage
-x |: f(■,10)   //-->  f(x,10)
+x |: f(#,10)   //-->  f(x,10)
 
 // Async Solution (Note this would not require special casing)
-x |: await f(■)       //-->  await f(x)
-x |: await f(■) |> g  //-->  g(await f(x))
+x |: await f(#)       //-->  await f(x)
+x |: await f(#) |> g  //-->  g(await f(x))
 
 // Arbitrary Expressions
-f(x) |: ■.data           //-->  f(x).data
-f(x) |: ■[■.length-1]    //-->  let temp=f(x), temp[temp.length-1]
-f(x) |: { result: ■ }    //-->  { result: f(x) }
+f(x) |: #.data           //-->  f(x).data
+f(x) |: #[#.length-1]    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |: { result: # }    //-->  { result: f(x) }
 
 // Complex Example
 anArray
-  |: pickEveryN(■, 2)
-  |: ■.filter(...)
+  |: pickEveryN(#, 2)
+  |: #.filter(...)
   |> makeQuery
-  |: await readDB(■, config)
+  |: await readDB(#, config)
   |> extractRemoteUrl
   |> fetch
-  |: await ■
+  |: await #
   |> parse
   |> console.log;
 ```
@@ -222,37 +222,37 @@ Current debates:
 
 - Combine features of the two main propals into a single operator.
 - Hack behavior by default, F-sharp behavior when body is a “simple” reference: one or more identifiers, separated by `.`, optionally preceded by `new` or `await`.
-- Early syntax error when Hack behavior does not contain a placeholder, to ensure easy distinguishability between Hack mode and F-sharp mode (e.g., `x |> f(a, b)` is invalid and must be distinguished as `x |> f(■, a, b)`, `x |> f(a, ■, b)`, `x |> f(a, b, ■)`, or `x |> f(a, b)(■)`.
+- Early syntax error when Hack behavior does not contain a placeholder, to ensure easy distinguishability between Hack mode and F-sharp mode (e.g., `x |> f(a, b)` is invalid and must be distinguished as `x |> f(#, a, b)`, `x |> f(a, #, b)`, `x |> f(a, b, #)`, or `x |> f(a, b)(#)`.
 
 ```js
 // Basic Usage
 x |> f     //-->   f(x)
-x |> f(■)  //-->   f(x)
+x |> f(#)  //-->   f(x)
 
 x |> f(y)     //-->   f(y)(x)
-x |> f(y)(■)  //-->   f(y)(x)
+x |> f(y)(#)  //-->   f(y)(x)
 
 // 2+ Arity Usage
-x |> f(■,10)   //-->  f(x,10)
+x |> f(#,10)   //-->  f(x,10)
 
 // Async Solution (Note this would not require special casing)
-x |> await f(■)       //-->  await f(x)
-x |> await f(■) |> g  //-->  g(await f(x))
+x |> await f(#)       //-->  await f(x)
+x |> await f(#) |> g  //-->  g(await f(x))
 
 // Arbitrary Expressions
-f(x) |> ■.data           //-->  f(x).data
-f(x) |> ■[■.length-1]    //-->  let temp=f(x), temp[temp.length-1]
-f(x) |> { result: ■ }    //-->  { result: f(x) }
+f(x) |> #.data           //-->  f(x).data
+f(x) |> #[#.length-1]    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |> { result: # }    //-->  { result: f(x) }
 
 // Complex Example
 anArray
-  |> pickEveryN(■, 2)
-  |> ■.filter(...)
+  |> pickEveryN(#, 2)
+  |> #.filter(...)
   |> makeQuery
-  |> await readDB(■, config)
+  |> await readDB(#, config)
   |> extractRemoteUrl
   |> fetch
-  |> await ■
+  |> await #
   |> parse
   |> new User.Result
   |> console.log;
