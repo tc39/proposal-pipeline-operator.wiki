@@ -32,7 +32,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 | `x \|> (await o.p)` | Syntax Error: `await` not supported | `(await o.p)(x)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await o.p(#)` or<br>`x \|> (await o.p)(#)`. |
 | `x \|> await o.p(y)` | Syntax Error: `await` not supported | `(await o.p(y))(x)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await o.p(y, #)`,<br>`x \|> await o.p(#, y)`,<br>`x \|> await o.p(y)(#)`,<br>`x \|> (await o.p(y))(#)`,<br>`x \|> (await o.p)(#)`, or<br>`x \|> await #`. |
 | `x \|> () => y` | Syntax Error: Unexpected `=>`. Use<br> `x \|> (() => y)` instead | Undecided | Early Syntax Error: Unexpected `=>`. Use<br> `x \|> (() => y)(#)` or<br>`x \|> (() => #)`. |
-| `x \|> (() => y)` | Syntax Error: Unexpected `=>`. `(() => y)(x)` | `(() => y)(x)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> (() => y)(#)` or<br>`x \|> (() => #)`. |
+| `x \|> (() => y)` | `(() => y)(x)` | `(() => y)(x)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> (() => y)(#)` or<br>`x \|> (() => #)`. |
 
 ## Proposal 0: Original Minimal Proposal
 The F-Sharp (F# / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style. Proposal 0 is specifically for F-Sharp style **only**. [Proposal 1](#proposal-1-f-sharp-style-only-with-await) *also* includes F-Sharp style only *but* also includes a special `await` form. [Proposal 3](#proposal-3-split-mix) and [Proposal 4](#proposal-4-smart-mix) *also* include F-Sharp style *but mix* it with Hack style.
