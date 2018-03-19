@@ -20,7 +20,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - **Requirement:** Method calls without binding
 - **Nice to have:** Other arbitrary expressions (arithmetic operations, array/object literals, new constructed objects, etc.)
 
-## Summary of proposal behavior
+## Summary of proposals’ behavior
 | Proposal | Original/minimal proposal (F# only) | Proposal 1 (F# only + await) | Proposal 4 ([smart pipelines](https://github.com/js-choi/proposal-smart-pipelines/)) |
 | --- | --- | --- | --- |
 | `x \|> o.p` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
