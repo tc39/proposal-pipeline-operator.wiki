@@ -171,7 +171,7 @@ Split mix proposes:
 
 ```js
 // Basic Usage
-x |> f     //-->   f(x)
+x |> f     //-->   Syntax Error
 x |: f(#)  //-->   f(x)
 
 x |> f(y)     //-->   f(y)(x)
@@ -229,11 +229,11 @@ Current debates:
 x |> f     //-->   f(x)
 x |> f(#)  //-->   f(x)
 
-x |> f(y)     //-->   f(y)(x)
-x |> f(y)(#)  //-->   f(y)(x)
-
 // 2+ Arity Usage
-x |> f(#,10)   //-->  f(x,10)
+x |> f(y)     //-->   Syntax Error
+x |> f(y, #)  //-->   f(y, x)
+x |> f(#, y)  //-->   f(x, y)
+x |> f(y)(#)  //-->   f(y)(x)
 
 // Async Solution (Note this would not require special casing)
 x |> await f(#)       //-->  await f(x)
@@ -247,14 +247,13 @@ f(x) |> { result: # }    //-->  { result: f(x) }
 // Complex Example
 anArray
   |> pickEveryN(#, 2)
-  |> #.filter(...)
+  |> #.filter($ => $ > 0)
   |> makeQuery
   |> await readDB(#, config)
   |> extractRemoteUrl
-  |> fetch
-  |> await #
+  |> await fetch(#)
   |> parse
-  |> new User.Result
+  |> new User.Result(#)
   |> console.log;
 ```
 
