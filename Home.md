@@ -221,8 +221,9 @@ Current debates:
 ***
 
 - Combine features of the two main propals into a single operator.
-- Hack behavior by default, F-sharp behavior when body is a “simple” reference: one or more identifiers, separated by `.`, optionally preceded by `new` or `await`.
-- Early syntax error when any non-simple body does not contain a placeholder, to ensure easy distinguishability between Hack mode and F-sharp mode (e.g., `x |> f(a, b)` is invalid and must be distinguished as `x |> f(#, a, b)`, `x |> f(a, #, b)`, `x |> f(a, b, #)`, or `x |> f(a, b)(#)`.
+- Topic style: Hack behavior by default (requires use of a `#`, otherwise early syntax error)
+- Bare style: F-sharp behavior when body is a “simple” reference: one or more identifiers separated by `.`, like `console.log`; no parentheses, brackets, braces, or other operators, otherwise must be topic style
+- Early syntax error when any non-bare (i.e., topic-style) body does not contain a placeholder, to ensure easy distinguishability between Hack mode and F-sharp mode (e.g., `x |> f(a, b)` is invalid and must be distinguished as `x |> f(#, a, b)`, `x |> f(a, #, b)`, `x |> f(a, b, #)`, or `x |> f(a, b)(#)`.
 
 ```js
 // Basic Usage
@@ -264,10 +265,10 @@ Characteristics:
 - All benefits of two main proposals while avoiding their downsides
 - Only one operator required
 - Method binding naturally occurs: `… |> document.querySelector |> …` is same as `… |> document.querySelector(#) |> …`
-- Easy unary construction of new objects: `x |> new Foo` is `new Foo(x)` rather than `(new Foo)(x)`
-- Easy awaiting of unary function calls: `x |> await bar` is `await bar(x)` rather than `(await bar)(x)`
 - Does not need additional [partial application syntax](https://github.com/tc39/proposal-partial-application)
 - A single extension could address partial application (`+> f(#, 5, 2)`), function composition (`+> f |> g |> h(#, 1) |> # + 1`), and many kinds of method extraction `+> console.log`, subsuming all those use cases
+- An extension to bare style would enable tacit construction of new objects: `x |> new Foo` would be `x |> new Foo(#)` → `new Foo(x)`
+- Another extension to bare style would enable tacit awaited function calls: `x |> await bar` is `await bar(x)` rather than `(await bar)(x)`
 - Other extensions can integrate with [pattern matching](https://github.com/tc39/proposal-pattern-matching), [block parameters](https://github.com/samuelgoto/proposal-block-params), [lifted pipelines](https://github.com/isiahmeadows/lifted-pipeline-strawman/blob/master/README.md#syntax-for-loops-and-pipeline-manipulation), error `catch`ing, `for` loops
 - Leaving out the `#` in a non-bare-style such as `x |> f(1, 2)` is an early Syntax Error, preventing garden-path syntax, preventing infinitely nested lookahead, and preventing accidental misinterpretation of a function call as an expression
 - Auto-curried function-returning functions require a `(#)` at the end, e.g., `value |> filter(pred)(#)`
