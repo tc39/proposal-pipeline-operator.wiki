@@ -266,7 +266,9 @@ Characteristics:
 - Method binding naturally occurs: `… |> document.querySelector |> …` is same as `… |> document.querySelector(#) |> …`
 - Easy unary construction of new objects: `x |> new Foo` is `new Foo(x)` rather than `(new Foo)(x)`
 - Easy awaiting of unary function calls: `x |> await bar` is `await bar(x)` rather than `(await bar)(x)`
-- A single extension could address partial application (`+> f(#, 5, 2)`), function composition (`+> f |> g |> h(#, 1) |> # + 1`), and method extraction `+> console.log`, subsuming all those use cases
+- Does not need additional [partial application syntax](https://github.com/tc39/proposal-partial-application)
+- A single extension could address partial application (`+> f(#, 5, 2)`), function composition (`+> f |> g |> h(#, 1) |> # + 1`), and many kinds of method extraction `+> console.log`, subsuming all those use cases
+- Other extensions can integrate with [pattern matching](https://github.com/tc39/proposal-pattern-matching), [block parameters](https://github.com/samuelgoto/proposal-block-params), [lifted pipelines](https://github.com/isiahmeadows/lifted-pipeline-strawman/blob/master/README.md#syntax-for-loops-and-pipeline-manipulation), error `catch`ing, `for` loops
 - Leaving out the `#` in a non-bare-style such as `x |> f(1, 2)` is an early Syntax Error, preventing garden-path syntax, preventing infinitely nested lookahead, and preventing accidental misinterpretation of a function call as an expression
 - Auto-curried function-returning functions require a `(#)` at the end, e.g., `value |> filter(pred)(#)`
 - Discussed in [issue #100](https://github.com/tc39/proposal-pipeline-operator/issues/100); first proposed in [issue #75](https://github.com/tc39/proposal-pipeline-operator/issues/75) and [issue #89](https://github.com/tc39/proposal-pipeline-operator/issues/89)
