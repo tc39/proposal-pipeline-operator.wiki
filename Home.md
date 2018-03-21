@@ -28,9 +28,14 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 | `x \|> o.p(y)` | `o.p(x)(y)` | `o.p(x)(y)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> f(y, #)`,<br>`x \|> f(#, y)`, or<br>`x \|> f(y)(#)`. |
 | `x \|> await` | Early Syntax Error: `await` not supported | `await x`: await the value `x` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await #`. |
 | `x \|> (await)` | `(await)(x)` – Syntax Error: Unexpected `)` | `(await)(x)` – Syntax Error: Unexpected `)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await #`. |
-| `x \|> await o.p` | Syntax Error: `await` not supported | `(await x) o.p` – Syntax Error: Unexpected `o.p` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await o.p(#)` or<br>`x \|> (await o.p)(#)`. |
+| `x \|> await o.p` | Syntax Error: `await` not supported | `(await x) o.p` – Syntax Error: Unexpected `o.p` | **Without Feature BA**:<br>Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await o.p(#)` or<br>`x \|> (await o.p)(#)`.<br>**With Feature BA**:<br>`await o.p(x)` |
 | `x \|> (await o.p)` | Syntax Error: `await` not supported | `(await o.p)(x)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await o.p(#)` or<br>`x \|> (await o.p)(#)`. |
 | `x \|> await o.p(y)` | Syntax Error: `await` not supported | `(await o.p(y))(x)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await o.p(y, #)`,<br>`x \|> await o.p(#, y)`,<br>`x \|> await o.p(y)(#)`,<br>`x \|> (await o.p(y))(#)`,<br>`x \|> (await o.p)(#)`, or<br>`x \|> await #`. |
+| `x \|> new` | Syntax Error | Syntax Error | Syntax Error |
+| `x \|> (new)` | `(new)(x)` – Syntax Error: Unexpected `)` | `(new)(x)` – Syntax Error: Unexpected `)` | `(new)(x)` – Syntax Error: Unexpected `)` |
+| `x \|> new o.p` | TypeError: `new o.p` is not a function; it is an instance of `o.p`. | TypeError: `new o.p` is not a function; it is an instance of `o.p`. | **Without Feature BC**:<br>Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await o.p(#)` or<br>`x \|> (await o.p)(#)`.<br>**With Feature BC**:<br>`new o.p(x)` |
+| `x \|> (new o.p)` | TypeError: `(new o.p)` is not a function; it is an instance of `o.p`. | TypeError: `(new o.p)` is not a function; it is an instance of `o.p`. | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await o.p(#)` or<br>`x \|> (await o.p)(#)`. |
+| `x \|> new o.p(y)` | TypeError: `(new o.p)` is not a function; it is an instance of `o.p`. | TypeError: `(new o.p)` is not a function; it is an instance of `o.p`. | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> new o.p(y, #)`,<br>`x \|> new o.p(#, y)`,<br>`x \|> new o.p(y)(#)`,<br>`x \|> (new o.p(y))(#)`,<br>`x \|> (new o.p)(#)`, or<br>`x \|> new #`. |
 | `x \|> () => y` | Syntax Error: Unexpected `=>`. Use<br> `x \|> (() => y)` instead | Undecided | Early Syntax Error: Unexpected `=>`. Use<br> `x \|> (() => y)(#)` or<br>`x \|> (() => #)`. |
 | `x \|> (() => y)` | `(() => y)(x)` | `(() => y)(x)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> (() => y)(#)` or<br>`x \|> (() => #)`. |
 
@@ -267,8 +272,8 @@ Characteristics:
 - Method binding naturally occurs: `… |> document.querySelector |> …` is same as `… |> document.querySelector(#) |> …`
 - Does not need additional [partial application syntax](https://github.com/tc39/proposal-partial-application)
 - A single extension could address partial application (`+> f(#, 5, 2)`), function composition (`+> f |> g |> h(#, 1) |> # + 1`), and many kinds of method extraction `+> console.log`, subsuming all those use cases
-- An extension to bare style would enable tacit construction of new objects: `x |> new Foo` would be `x |> new Foo(#)` → `new Foo(x)`
-- Another extension to bare style would enable tacit awaited function calls: `x |> await bar` is `await bar(x)` rather than `(await bar)(x)`
+- An extension to bare style (**Feature BC**) would enable tacit construction of new objects: `x |> new Foo` would be `x |> new Foo(#)` → `new Foo(x)`
+- Another extension to bare style (**Feature BA**) would enable tacit awaited function calls: `x |> await bar` is `await bar(x)` rather than `(await bar)(x)`
 - Other extensions can integrate with [pattern matching](https://github.com/tc39/proposal-pattern-matching), [block parameters](https://github.com/samuelgoto/proposal-block-params), [lifted pipelines](https://github.com/isiahmeadows/lifted-pipeline-strawman/blob/master/README.md#syntax-for-loops-and-pipeline-manipulation), error `catch`ing, `for` loops
 - Leaving out the `#` in a non-bare-style such as `x |> f(1, 2)` is an early Syntax Error, preventing garden-path syntax, preventing infinitely nested lookahead, and preventing accidental misinterpretation of a function call as an expression
 - Auto-curried function-returning functions require a `(#)` at the end, e.g., `value |> filter(pred)(#)`
