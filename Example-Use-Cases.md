@@ -1,6 +1,6 @@
 An unsorted, incomplete list of real-world use cases, for each of the [four pipeline proposals](.).
 
-## Proposal 1: F-sharp Style Only
+## F# Pipeline
 
 ### Straight-forward Cases
 
@@ -95,11 +95,5 @@ return Object.assign(attrs, { parent_id: parentId, status: 'draft' })
   |> Event.create
 ```
 
-## Proposal 2: Hack Style Only
-[TO DO]
-
-## Proposal 3: Split Mix
-[TO DO]
-
-## Proposal 4: Smart Mix
+## Smart Pipline
 [TO DO]
