@@ -12,14 +12,15 @@ if ( cache && localStorage.getItem(endpoint) ) {
 
 // After
 if ( cache && localStorage.getItem(endpoint) ) {
-  return localStorage.get(endpoint)
+  return endpoint
+      |> localStorage.get
       |> JSON.parse
       |> m.prop
 }
 
 // Alternatively
 if ( cache && localStorage.getItem(endpoint) ) {
-  return localStorage.get(endpoint) |> JSON.parse |> m.prop
+  return endpoint |> localStorage.get |> JSON.parse |> m.prop
 }
 ```
 
