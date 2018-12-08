@@ -64,7 +64,8 @@ return item[item.length-1] === '/'
 // After
 return item[item.length-1] === '/'
   ? Git.fileTreeUrl(course_name_id, item)
-    |> url => await crawlFolder(githubToken, course_name_id, url)
+    |> url => crawlFolder(githubToken, course_name_id, url)
+    |> await
     |> Array.flattenOneLevel
 
   : { type: 'file', name: Path.basename(item), path: item }
