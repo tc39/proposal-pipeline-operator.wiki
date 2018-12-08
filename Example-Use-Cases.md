@@ -97,4 +97,4 @@ return Object.assign(attrs, { parent_id: parentId, status: 'draft' })
 ```
 
 ## Smart Pipline
-[TO DO]
+See the [Core Proposal real-world examples](https://github.com/js-choi/proposal-smart-pipelines/blob/master/core-real-examples.md).
