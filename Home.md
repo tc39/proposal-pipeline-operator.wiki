@@ -3,7 +3,7 @@
 The threads are becoming unwieldy, so here's the current status of the pipeline proposals.
 
 - [Proposal 0: Original / Minimal Proposal](#proposal0-original-minimal-proposal) ([explainer](https://github.com/tc39/proposal-pipeline-operator/blob/master/readme.md), [specification](https://github.com/tc39/proposal-pipeline-operator/blob/master/spec.html))
-- [Proposal 1: F-sharp Style Only](#proposal-1-f-sharp-style-only)
+- [Proposal 1: F-sharp Style Only](#proposal-1-f-sharp-style-only-with-await)
 - <del>[Proposal 2: Hack Style Only](#proposal-2-hack-style-only)</del>
 - <del>[Proposal 3: Split Mix](#proposal-3-split-mix)</del>
 - [Proposal 4: Smart Mix](#proposal-4-smart-mix) ([explainer](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md), [specification](https://jschoi.org/18/es-smart-pipelines/spec))
