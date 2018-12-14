@@ -2,7 +2,7 @@
 
 The threads are becoming unwieldy, so here's the current status of the pipeline proposals.
 
-- [Proposal 0: Original / Minimal Proposal](#proposal0-original-minimal-proposal) ([explainer #0](https://github.com/tc39/proposal-pipeline-operator/blob/master/readme.md), [specification #0](https://github.com/tc39/proposal-pipeline-operator/blob/master/spec.html))
+- [Proposal 0: Original / Minimal Proposal](#proposal0-original-minimal-proposal) ([explainer #0](https://github.com/tc39/proposal-pipeline-operator/blob/master/README.md), [specification #0](https://github.com/tc39/proposal-pipeline-operator/blob/master/spec.html))
 - [Proposal 1: F-sharp Style Only](#proposal-1-f-sharp-style-only-with-await) ([explainer #1](https://github.com/valtech-nyc/proposal-fsharp-pipelines), [spec #1](https://valtech-nyc.github.io/proposal-fsharp-pipelines/))
 - <del>[Proposal 2: Hack Style Only](#proposal-2-hack-style-only)</del>
 - <del>[Proposal 3: Split Mix](#proposal-3-split-mix)</del>
