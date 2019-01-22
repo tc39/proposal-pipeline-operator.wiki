@@ -225,7 +225,7 @@ Current debates:
 
 ***
 
-- Combine features of the two main propals into a single operator.
+- Combine features of the two main proposals into a single operator.
 - Topic style: Hack behavior by default (requires use of a `#`, otherwise early syntax error)
 - Bare style: F-sharp behavior when body is a “simple” reference: one or more identifiers separated by `.`, like `console.log`; no parentheses, brackets, braces, or other operators, otherwise must be topic style
 - Early syntax error when any non-bare (i.e., topic-style) body does not contain a placeholder, to ensure easy distinguishability between Hack mode and F-sharp mode (e.g., `x |> f(a, b)` is invalid and must be distinguished as `x |> f(#, a, b)`, `x |> f(a, #, b)`, `x |> f(a, b, #)`, or `x |> f(a, b)(#)`.
