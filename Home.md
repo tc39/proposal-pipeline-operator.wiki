@@ -4,7 +4,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 
 - [Proposal 0: Original / Minimal Proposal](#proposal0-original-minimal-proposal) ([explainer #0](https://github.com/tc39/proposal-pipeline-operator/blob/master/README.md), [specification #0](https://github.com/tc39/proposal-pipeline-operator/blob/master/spec.html))
 - [Proposal 1: F-sharp Style Only](#proposal-1-f-sharp-style-only-with-await) ([explainer #1](https://github.com/valtech-nyc/proposal-fsharp-pipelines), [spec #1](https://valtech-nyc.github.io/proposal-fsharp-pipelines/))
-- <del>[Proposal 2: Hack Style Only](#proposal-2-hack-style-only)</del>
+- [Proposal 2: Hack Style Only](#proposal-2-hack-style-only) ([explainer #2](https://github.com/xixixao/proposal-hack-pipelines/), [spec #2](xixixao.github.io/proposal-hack-pipelines/))
 - <del>[Proposal 3: Split Mix](#proposal-3-split-mix)</del>
 - [Proposal 4: Smart Mix](#proposal-4-smart-mix) ([explainer #4](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md), [specification #4](https://jschoi.org/18/es-smart-pipelines/spec))
 
@@ -107,7 +107,7 @@ Current debates:
 
 The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](https://github.com/tc39/proposal-pipeline-operator/issues/84). It has also been called "binding", "placeholder", and "parameterized" style. Proposal 2 is specifically for Hack style **only**, modulo some possible minor enhancements; Proposals 3 and 4 also have Hack Style.
 
-These examples use `#` as the placeholder for illustration only; what exact token it is is under debate. Previous versions of this page also used `■` instead of `#` for illustrative purposes. See [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91).
+These examples use `#` for the topic reference, see [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91) for discussion on which symbol to use.
 
 ```js
 // Basic Usage
@@ -149,10 +149,6 @@ Characteristics:
 - Depending on chosen placeholder token ([issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91)), may or may not be incompatible with the [partial application proposal](https://github.com/rbuckton/proposal-partial-application)
 
 Current debates:
-
-
-- What should the placeholder (`#` above) be?
-  - A summary table of the bikeshedded possibilities is in [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91).
 
 - How should nested pipelines work?
   - Ban nested pipelines or allow full variable scoping & shadowing behavior?
