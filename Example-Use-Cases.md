@@ -96,5 +96,5 @@ return Object.assign(attrs, { parent_id: parentId, status: 'draft' })
   |> Event.create
 ```
 
-## Smart Pipline
+## Smart Pipeline
 See the [Core Proposal real-world examples](https://github.com/js-choi/proposal-smart-pipelines/blob/master/core-real-examples.md).
