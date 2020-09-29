@@ -172,7 +172,7 @@ Split mix proposes:
 
 ```js
 // Basic Usage
-x |> f     //-->   Syntax Error
+x |> f     //-->   f(x)
 x |: f(#)  //-->   f(x)
 
 x |> f(y)     //-->   f(y)(x)
