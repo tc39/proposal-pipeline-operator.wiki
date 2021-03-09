@@ -6,7 +6,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - [Proposal 1: F# Style](#proposal-1-f-sharp-style-only-with-await) ([explainer #1](https://github.com/valtech-nyc/proposal-fsharp-pipelines), [spec #1](https://valtech-nyc.github.io/proposal-fsharp-pipelines/))
 - [Proposal 2: Hack Style](#proposal-2-hack-style-only) ([explainer #2](https://github.com/js-choi/proposal-hack-pipes/), [spec #2](http://jschoi.org/21/es-hack-pipes/))
 - <del>[Proposal 3: Split Mix](#proposal-3-split-mix)</del>
-- [Proposal 4: Smart Mix](#proposal-4-smart-mix) ([explainer #4](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md), [specification #4](https://jschoi.org/18/es-smart-pipelines/spec))
+- <del>[Proposal 4: Smart Mix](#proposal-4-smart-mix) ([explainer #4](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md), [specification #4](https://jschoi.org/18/es-smart-pipelines/spec))</del>
 
 ***
 
