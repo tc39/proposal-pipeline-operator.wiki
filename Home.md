@@ -3,7 +3,7 @@
 The threads are becoming unwieldy, so here's the current status of the pipeline proposals.
 
 - [Proposal 0: Minimal F# style](#proposal0-minimal-f-style) ([explainer #0](https://github.com/tc39/proposal-pipeline-operator/blob/master/README.md), [specification #0](https://github.com/tc39/proposal-pipeline-operator/blob/master/spec.html))
-- [Proposal 1: F# style with `await`](#proposal-1-f-style-with-await) ([explainer #1](https://github.com/valtech-nyc/proposal-fsharp-pipelines), [spec #1](https://valtech-nyc.github.io/proposal-fsharp-pipelines/))
+- [Proposal 1: F# style with `await`](#proposal-1-f-style-with-await) ([explainer #1](https://github.com/valtech-nyc/proposal-fsharp-pipelines/blob/master/README.md), [spec #1](https://valtech-nyc.github.io/proposal-fsharp-pipelines/))
 - [Proposal 2: Hack style](#proposal-2-hack-style) ([explainer #2](https://github.com/js-choi/proposal-hack-pipes/), [spec #2](http://jschoi.org/21/es-hack-pipes/))
 - <del>[Proposal 3: Split mix](#proposal-3-split-mix)</del>
 - <del>[Proposal 4: Smart mix](#proposal-4-smart-mix) ([explainer #4](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md), [specification #4](https://jschoi.org/18/es-smart-pipelines/spec))</del>
@@ -22,7 +22,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - Avoiding accidental footguns that would result in runtime errors
 
 ## Summary of proposals’ behavior
-| Original expression | Proposal 0 (minimal F#) | Proposal 1 (F# pipes + `await``) | [Proposal 2 (Hack pipes)](https://github.com/js-choi/proposal-hack-pipes/) |
+| Original expression | [Proposal 0 (minimal F#)](https://github.com/tc39/proposal-pipeline-operator/) | [Proposal 1 (F# pipes + `await`)](https://github.com/valtech-nyc/proposal-fsharp-pipelines/) | [Proposal 2 (Hack pipes)](https://github.com/js-choi/proposal-hack-pipes/) |
 | --- | --- | --- | --- |
 | `o.m(x)` | `x \|> o.m` | `x \|> o.m` | `x \|> o.m(?)` |
 | `o.m(0, x)` | `x \|> (y=>o.m(0, y))` | `x \|> (y=>o.m(0, y))` | `x \|> o.m(0, ?)` |
@@ -35,7 +35,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 
 ## Proposal 0: Minimal F# style
 [Minimal-F#-style **explainer**](https://github.com/tc39/proposal-pipeline-operator//blob/master/README.md)\
-Minimal-F#-style **specification** not available
+[Minimal-F#-style **explainer**](https://github.com/tc39/proposal-pipeline-operator/blob/master/spec.html)
 
 The F# (F-sharp / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called “implicit call”, “tacit” and “point-free” style. Proposal 0 is specifically for F# style **only**.
 
