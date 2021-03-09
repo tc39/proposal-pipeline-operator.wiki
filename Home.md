@@ -178,8 +178,8 @@ anArray => anArray
 ```
 
 ## <del>Proposal 4: Smart mix</del>
-<del>[Smart-Mix **explainer**](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md)\
-[Smart Mix **specification**](https://jschoi.org/18/es-smart-pipelines/)</del>
+<del>[Smart-mix **explainer**](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md)\
+[Smart-mix **specification**](https://jschoi.org/18/es-smart-pipelines/)</del>
 
 - This proposal was **withdrawn** in favor of Hack style, which is forward compatible with this proposal
 - Combines features of the two main proposals into a single operator
