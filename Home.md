@@ -6,7 +6,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - [Proposal 1: F# Style](#proposal-1-f-sharp-style-only-with-await) ([explainer #1](https://github.com/valtech-nyc/proposal-fsharp-pipelines), [spec #1](https://valtech-nyc.github.io/proposal-fsharp-pipelines/))
 - [Proposal 2: Hack Style](#proposal-2-hack-style-only) ([explainer #2](https://github.com/js-choi/proposal-hack-pipes/), [spec #2](http://jschoi.org/21/es-hack-pipes/))
 - <del>[Proposal 3: Split Mix](#proposal-3-split-mix)</del>
-- <del>[Proposal 4: Smart Mix](#proposal-4-smart-mix) ([explainer #4](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md), [specification #4](https://jschoi.org/18/es-smart-pipelines/spec))</del>
+- [Proposal 4: Smart Mix](#proposal-4-smart-mix) ([explainer #4](https://github.com/js-choi/proposal-smart-pipelines/blob/master/readme.md), [specification #4](https://jschoi.org/18/es-smart-pipelines/spec))
 
 ***
 
@@ -21,23 +21,16 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 - **Nice to have:** Other arbitrary expressions (arithmetic operations, array/object literals, new constructed objects, etc.)
 
 ## Summary of proposals’ behavior
-| Proposal | Original/minimal proposal (F# only) | Proposal 1 (F# only + await) | Proposal 4 ([smart pipelines](https://github.com/js-choi/proposal-smart-pipelines/)) |
+| Original expression | Original/minimal proposal (F# only) | Proposal 1 (F# only + await) | Proposal 2 ([Hack pipe](https://github.com/js-choi/proposal-hack-pipes/)) |
 | --- | --- | --- | --- |
-| `x \|> o.p` | `o.p(x)` | `o.p(x)` | `o.p(x)` |
-| `x \|> (o.p)` | `o.p(x)` | `o.p(x)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> o.p` or<br>`x \|> (o.p)(#)`. |
-| `x \|> o.p(y)` | `o.p(y)(x)` | `o.p(y)(x)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> f(y, #)`,<br>`x \|> f(#, y)`, or<br>`x \|> f(y)(#)`. |
-| `x \|> await` | Early Syntax Error: `await` not supported | `await x`: await the value `x` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await #`. |
-| `x \|> (await)` | `(await)(x)` – Syntax Error: Unexpected `)` | `(await)(x)` – Syntax Error: Unexpected `)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await #`. |
-| `x \|> await o.p` | Syntax Error: `await` not supported | `(await x) o.p` – Syntax Error: Unexpected `o.p` | **Without Feature BA**:<br>Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await o.p(#)` or<br>`x \|> (await o.p)(#)`.<br>**With Feature BA**:<br>`await o.p(x)` |
-| `x \|> (await o.p)` | Syntax Error: `await` not supported | `(await o.p)(x)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await o.p(#)` or<br>`x \|> (await o.p)(#)`. |
-| `x \|> await o.p(y)` | Syntax Error: `await` not supported | `(await o.p(y))(x)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> await o.p(y, #)`,<br>`x \|> await o.p(#, y)`,<br>`x \|> await o.p(y)(#)`,<br>`x \|> (await o.p(y))(#)`,<br>`x \|> (await o.p)(#)`, or<br>`x \|> await #`. |
-| `x \|> new` | Syntax Error | Syntax Error | Syntax Error |
-| `x \|> (new)` | `(new)(x)` – Syntax Error: Unexpected `)` | `(new)(x)` – Syntax Error: Unexpected `)` | `(new)(x)` – Syntax Error: Unexpected `)` |
-| `x \|> new o.p` | TypeError: `new o.p` is not a function; it is an instance of `o.p`. | TypeError: `new o.p` is not a function; it is an instance of `o.p`. | **Without Feature BC**:<br>Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> new o.p(#)` or<br>`x \|> (new o.p)(#)`.<br>**With Feature BC**:<br>`new o.p(x)` |
-| `x \|> (new o.p)` | TypeError: `(new o.p)` is not a function; it is an instance of `o.p`. | TypeError: `(new o.p)` is not a function; it is an instance of `o.p`. | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> new o.p(#)` or<br>`x \|> (new o.p)(#)`. |
-| `x \|> new o.p(y)` | TypeError: `(new o.p)` is not a function; it is an instance of `o.p`. | TypeError: `(new o.p)` is not a function; it is an instance of `o.p`. | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> new o.p(y, #)`,<br>`x \|> new o.p(#, y)`,<br>`x \|> new o.p(y)(#)`,<br>`x \|> (new o.p(y))(#)`,<br>`x \|> (new o.p)(#)`, or<br>`x \|> new #`. |
-| `x \|> () => y` | Syntax Error: Unexpected `=>`. Use<br> `x \|> (() => y)` instead | Undecided | Early Syntax Error: Unexpected `=>`. Use<br> `x \|> (() => y)(#)` or<br>`x \|> (() => #)`. |
-| `x \|> (() => y)` | `(() => y)(x)` | `(() => y)(x)` | Early Syntax Error: Topic-style pipeline needs topic reference `#`. Use<br> `x \|> (() => y)(#)` or<br>`x \|> (() => #)`. |
+| `o.m(x)` | `x \|> o.m` | `x \|> o.m` | `x \|> o.m(?)` |
+| `o.m(0, x)` | `x \|> y=>o.m(0, y)` | `x \|> y=>o.m(0, y)` | `x \|> o.m(0, ?)` |
+| `new o.m(x)` | `x \|> y=>new o.m(y)` | `x \|> y=>new o.m(y)` | `x \|> new o.m(?)` |
+| `x + 1` | `x \|> y=>y + 1` | `x \|> y=>y + 1` | `x \|> ? + 1` |
+| `[0, x]` | `x \|> y=>[0, y]` | `x \|> y=>[0, y]` | `x \|> [0, x]` |
+| `{ key: x }` | `x \|> y=>{ key: y }` | `x \|> y=>{ key: y }` | `x \|> [0, x]` |
+| `await o.m(x)` | Not supported | `x \|> o.m \|> await` | `x \|> await o.m(?)` |
+| `yield o.m(x)` | Not supported | `x \|> o.m \|> yield` | `x \|> yield o.m(?)` |
 
 ## Proposal 0: Original Minimal Proposal
 The F-Sharp (F# / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called "implicit call", "tacit" and "point-free" style. Proposal 0 is specifically for F-Sharp style **only**. [Proposal 1](#proposal-1-f-sharp-style-only-with-await) *also* includes F-Sharp style only *but* also includes a special `await` form. [Proposal 3](#proposal-3-split-mix) and [Proposal 4](#proposal-4-smart-mix) *also* include F-Sharp style *but mix* it with Hack style.
