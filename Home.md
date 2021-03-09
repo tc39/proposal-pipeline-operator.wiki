@@ -11,7 +11,8 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 ***
 
 - [2021-03 Tab Atkins’ thoughts about why pipe operator is important and about F# style vs. Hack style vs. smart mix](https://gist.github.com/tabatkins/1261b108b9e6cdab5ad5df4b8021bcb5)
-- [2018-03-20 TC39 Presentation](https://docs.google.com/presentation/d/1eFFRK1wLIazIuK0F6fY974OIDvvWXS890XAMB59PUBA/edit?ts=5aa931f1#slide=id.g34fce93f9f_0_208)
+- [2021-03 TC39 presentation](https://docs.google.com/presentation/d/1for4EIeuVpYUxnmwIwUuAmHhZAYOOVwlcKXAnZxhh4Q/)
+- [2018-03 TC39 presentation](https://docs.google.com/presentation/d/1eFFRK1wLIazIuK0F6fY974OIDvvWXS890XAMB59PUBA/)
 
 ## Goals
 - Easy composition of functions for immediate invocation
