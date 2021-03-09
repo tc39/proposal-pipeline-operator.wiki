@@ -1,6 +1,6 @@
 An unsorted, incomplete list of real-world use cases, for each of the [four pipeline proposals](.).
 
-## F# Pipeline
+## F# Pipes
 
 ### Straight-forward Cases
 
@@ -96,5 +96,196 @@ return Object.assign(attrs, { parent_id: parentId, status: 'draft' })
   |> Event.create
 ```
 
-## Smart Pipeline
-See the [Core Proposal real-world examples](https://github.com/js-choi/proposal-smart-pipelines/blob/master/core-real-examples.md).
+## Hack Pipes
+From the [Hack-pipes explainer](https://github.com/js-choi/proposal-hack-pipes/blob/master/README.md).
+
+<table>
+<thead>
+<tr>
+<th>Status quo
+<th>With Hack pipes
+
+<tbody>
+<tr>
+<td>
+
+```js
+parsed = buildFragment(
+  [ data ], context, scripts
+);
+return jQuery.merge(
+  [], parsed.childNodes
+);
+```
+From [jquery/src/core/parseHTML.js][].
+
+<td>
+
+```js
+return data
+ |> buildFragment([?], context, scripts)
+ |> ?.childNodes
+ |> jQuery.merge([], ?);
+```
+
+<tr>
+<td>
+
+```js
+function listCacheHas (key) {
+  return assocIndexOf(this.__data__, key)
+    > -1;
+}
+```
+From [lodash.js version 4.17.20][].
+
+<td>
+
+```js
+function listCacheHas (key) {
+  return this.__data__
+   |> assocIndexOf(?, key)
+   |> ? > -1;
+}
+```
+
+<tr>
+<td>
+
+```js
+return _.filter(obj,
+_.negate(cb(pred)),
+context
+);
+```
+From [underscore.js][].
+
+<td>
+
+```js
+return pred
+ |> cb(?)
+ |> _.negate(?)
+ |> _.filter(obj, ?, context);
+```
+
+<tr>
+<td>
+
+```js
+if (isFunction(this[match])) {
+  this[match](context[match]);
+} else
+  this.attr(match, context[match]);
+}
+```
+From [jquery/src/core/init.js][].
+
+<td>
+
+```js
+match
+ |> context[?]
+ |> isFunction(this[match])
+  ? this[match](?);
+  : this.attr(match, ?);
+```
+
+<tr>
+<td>
+
+```js
+var result = srcFn.apply(self, args);
+if (_.isObject(result)) return result;
+  return self;
+```
+From [underscore.js][].
+
+<td>
+
+```js
+return self
+ |> srcFn.apply(?, args)
+ |> _.isObject(?) ? ? : self;
+```
+
+<tr>
+<td>
+
+```js
+if (obj == null) return 0;
+return isArrayLike(obj)
+  ? obj.length
+  : _.keys(obj).length;
+```
+From [underscore.js][].
+
+<td>
+
+```js
+return obj
+ |> ? == null
+    ? 0
+    : isArrayLike(?)
+    ? ?.length
+    : _.keys(?).length;
+```
+
+<tr>
+<td>
+
+```js
+jQuery.merge(
+  this, jQuery.parseHTML(
+    match[1],
+    context && context.nodeType
+      ? context.ownerDocument
+        || context
+      : document,
+    true
+  )
+);
+```
+From [jquery/src/core/init.js][].
+
+<td>
+
+```js
+context
+ |> ? && ?.nodeType
+  ? ?.ownerDocument || ?
+  : document
+ |> jQuery.parseHTML(match[1], ?, true)
+ |> jQuery.merge(?);
+```
+
+<tr>
+<td>
+
+```js
+// Handle $(expr, $(...))
+if (!context || context.jquery)
+  return (context || root).find(selector);
+// Handle $(expr, context)
+else
+  return this.constructor(context)
+    .find(selector);
+```
+From [jquery/src/core/init.js][].
+
+<td>
+
+```js
+return context
+ |> !? || ?.jquery
+  ? ? || root // Handle $(expr, $(...))
+  : this.constructor(?) // Handle $(expr, context)
+ |> ?.find(selector);
+```
+
+</table>
+
+[jquery/src/core/parseHTML.js]: https://github.com/jquery/jquery/blob/2.2-stable/src/core/parseHTML.js
+[jquery/src/core/init.js]: https://github.com/jquery/jquery/blob/2.2-stable/src/core/init.js
+[underscore.js]: https://underscorejs.org/docs/underscore-esm.html
+[lodash.js version 4.17.20]: https://www.runpkg.com/?lodash@4.17.20/lodash.js
