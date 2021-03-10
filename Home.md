@@ -29,7 +29,7 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 | `o.m(0, x)` | `x \|> y=>o.m(0, y)` | `x \|> y=>o.m(0, y)` | `x \|> o.m(0, ?)` |
 | `new o.m(x)` | `x \|> y=>new o.m(y)` | `x \|> y=>new o.m(y)` | `x \|> new o.m(?)` |
 | `x + 1` | `x \|> y=>y + 1` | `x \|> y=>y + 1` | `x \|> ? + 1` |
-| `[0, x]` | `x \|> y=>[0, y]` | `x \|> y=>[0, y]` | `x \|> [0, x]` |
+| `[0, x]` | `x \|> y=>[0, y]` | `x \|> y=>[0, y]` | `x \|> [0, ?]` |
 | `{ key: x }` | `x \|> y=>{ key: y }` | `x \|> y=>{ key: y }` | `x \|> { key: ? }` |
 | `await o.m(x)` | Not supported | `x \|> o.m \|> await` | `x \|> await o.m(?)` |
 | `yield o.m(x)` | Not supported | Not supported | `x \|> yield o.m(?)` |
