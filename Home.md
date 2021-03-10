@@ -49,7 +49,7 @@ The F# (F-sharp / F♯) style `|>` invokes the right-hand side with the evaluate
 [F#-style-with-`await` **explainer**](https://github.com/valtech-nyc/proposal-fsharp-pipelines/blob/master/README.md)\
 [F#-style-with-`await` **specification**](https://valtech-nyc.github.io/proposal-fsharp-pipelines/)
 
-The F# (F-sharp / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called “implicit call”, “tacit” and “point-free” style. Proposal 1 is specifically for F# style only along with a **special syntax case** for `await`. [Proposal 0] is similar **except** it forbids `await` in its RHS.
+The F# (F-sharp / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called “implicit call”, “tacit” and “point-free” style. Proposal 1 is specifically for F# style only along with **special extra syntax** for `await`. [Proposal 0] is similar **except** it forbids `await` in its RHS.
 
 - Unary function calls are very terse
 - Anything else must be wrapped in an arrow function
