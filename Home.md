@@ -1,7 +1,5 @@
 # Overview
 
-The threads are becoming unwieldy, so here's the current status of the pipeline proposals.
-
 - [Proposal 0: Minimal F# style](#proposal0-minimal-f-style) ([explainer #0](https://github.com/tc39/proposal-pipeline-operator/blob/master/README.md), [specification #0](https://github.com/tc39/proposal-pipeline-operator/blob/master/spec.html))
 - [Proposal 1: F# style with `await`](#proposal-1-f-style-with-await) ([explainer #1](https://github.com/valtech-nyc/proposal-fsharp-pipelines/blob/master/README.md), [spec #1](https://valtech-nyc.github.io/proposal-fsharp-pipelines/))
 - [Proposal 2: Hack style](#proposal-2-hack-style) ([explainer #2](https://github.com/js-choi/proposal-hack-pipes/), [spec #2](http://jschoi.org/21/es-hack-pipes/))
