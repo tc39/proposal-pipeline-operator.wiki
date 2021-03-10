@@ -26,13 +26,13 @@ The threads are becoming unwieldy, so here's the current status of the pipeline 
 | Original expression | [Proposal 0 (minimal F#)](https://github.com/tc39/proposal-pipeline-operator/) | [Proposal 1 (F# pipes + `await`)](https://github.com/valtech-nyc/proposal-fsharp-pipelines/) | [Proposal 2 (Hack pipes)](https://github.com/js-choi/proposal-hack-pipes/) |
 | --- | --- | --- | --- |
 | `o.m(x)` | `x \|> o.m` | `x \|> o.m` | `x \|> o.m(?)` |
-| `o.m(0, x)` | `x \|> (y=>o.m(0, y))` | `x \|> (y=>o.m(0, y))` | `x \|> o.m(0, ?)` |
-| `new o.m(x)` | `x \|> (y=>new o.m(y))` | `x \|> (y=>new o.m(y))` | `x \|> new o.m(?)` |
-| `x + 1` | `x \|> (y=>y + 1)` | `x \|> (y=>y + 1)` | `x \|> ? + 1` |
-| `[0, x]` | `x \|> (y=>[0, y])` | `x \|> (y=>[0, y])` | `x \|> [0, x]` |
-| `{ key: x }` | `x \|> (y=>{ key: y })` | `x \|> (y=>{ key: y })` | `x \|> { key: ? }` |
+| `o.m(0, x)` | `x \|> y=>o.m(0, y)` | `x \|> y=>o.m(0, y)` | `x \|> o.m(0, ?)` |
+| `new o.m(x)` | `x \|> y=>new o.m(y)` | `x \|> y=>new o.m(y)` | `x \|> new o.m(?)` |
+| `x + 1` | `x \|> y=>y + 1` | `x \|> y=>y + 1` | `x \|> ? + 1` |
+| `[0, x]` | `x \|> y=>[0, y]` | `x \|> y=>[0, y]` | `x \|> [0, x]` |
+| `{ key: x }` | `x \|> y=>{ key: y }` | `x \|> y=>{ key: y }` | `x \|> { key: ? }` |
 | `await o.m(x)` | Not supported | `x \|> o.m \|> await` | `x \|> await o.m(?)` |
-| `yield o.m(x)` | Not supported | Not supported | `x \|> (yield o.m(?))` |
+| `yield o.m(x)` | Not supported | Not supported | `x \|> yield o.m(?)` |
 
 ## Proposal 0: Minimal F# style
 [Minimal-F#-style **explainer**](https://github.com/tc39/proposal-pipeline-operator//blob/master/README.md)\
@@ -75,17 +75,18 @@ f(x) |> (a => a[a.length-1])    //-->  let temp=f(x), temp[temp.length-1]
 f(x) |> (a => ({ result: a }))  //-->  { result: f(x) }
 
 // Complex example
-anArray => anArray
- |> (a => pickEveryN(a, 2))
- |> (a => a.filter(...))
+anArray => (anArray
+ |> a => pickEveryN(a, 2)
+ |> a => a.filter(...)
  |> makeQuery
- |> (a => readDB(a, config))
+ |> a => readDB(a, config)
  |> await
  |> extractRemoteUrl
  |> fetch
  |> await
  |> parse
- |> console.log;
+ |> console.log
+);
 ```
 
 ## Proposal 2: Hack style
