@@ -30,7 +30,7 @@
 | `[0, x]` | `x \|> y=>[0, y]` | `x \|> y=>[0, y]` | `x \|> [0, ?]` |
 | `{ key: x }` | `x \|> y=>({ key: y })` | `x \|> y=>({ key: y })` | `x \|> { key: ? }` |
 | `await o.m(x)` | Not supported | `x \|> o.m \|> await` | `x \|> await o.m(?)` |
-| `yield o.m(x)` | Not supported | Not supported | `x \|> (yield o.m(?))` |
+| `yield o.m(x)` | Not supported | Not supported | `x \|> yield o.m(?)` |
 
 ## Proposal 0: Minimal F# style
 [Minimal-F#-style **explainer**](https://github.com/tc39/proposal-pipeline-operator//blob/master/README.md)\
