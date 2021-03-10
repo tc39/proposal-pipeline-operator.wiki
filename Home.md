@@ -49,7 +49,7 @@ The F# (F-sharp / F♯) style `|>` invokes the right-hand side with the evaluate
 [F#-style-with-`await` **explainer**](https://github.com/valtech-nyc/proposal-fsharp-pipelines/blob/master/README.md)\
 [F#-style-with-`await` **specification**](https://valtech-nyc.github.io/proposal-fsharp-pipelines/)
 
-The F# (F-sharp / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called “implicit call”, “tacit” and “point-free” style. Proposal 1 is specifically for F# style only **along with** a special syntax for `await`. [Proposal 0] is similar **except** it forbids `await` in its RHS.
+The F# (F-sharp / F♯) style `|>` invokes the right-hand side with the evaluated result of the left. It has also been called “implicit call”, “tacit” and “point-free” style. Proposal 1 is specifically for F# style only along with a **special syntax case** for `await`. [Proposal 0] is similar **except** it forbids `await` in its RHS.
 
 - Unary function calls are very terse
 - Anything else must be wrapped in an arrow function
@@ -92,7 +92,7 @@ anArray => anArray
 [Hack-style **explainer**](https://github.com/js-choi/proposal-hack-pipes/blob/master/README.md)\
 [Hack-style **specification**](https://jschoi.org/21/es-hack-pipes/)
 
-The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](https://github.com/tc39/proposal-pipeline-operator/issues/84). It has also been called “binding”, “placeholder”, and “parameterized” style. Proposal 2 is specifically for Hack style **only**, modulo some possible minor enhancements; Proposals 3 and 4 also have Hack Style.
+The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](https://github.com/tc39/proposal-pipeline-operator/issues/84). It has also been called “binding”, “placeholder”, and “parameterized” style.
 
 - Pipe to any expression using an explicit placeholder token `?`
 - Placeholder token can go where any normal variable can go
