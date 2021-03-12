@@ -91,7 +91,7 @@ anArray => (anArray
 [Hack-style **explainer**](https://github.com/js-choi/proposal-hack-pipes/blob/master/README.md)\
 [Hack-style **specification**](https://jschoi.org/21/es-hack-pipes/)
 
-The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](https://github.com/tc39/proposal-pipeline-operator/issues/84). It has also been called “binding”, “placeholder”, and “parameterized” style.
+The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](https://github.com/tc39/proposal-pipeline-operator/issues/84). It has also been called “topic”, “binding”, “placeholder”, and “parameterized” style.
 
 - Pipe to any expression using an explicit placeholder token `?`
 - Placeholder token can go where any normal variable can go
