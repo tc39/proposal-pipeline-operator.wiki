@@ -23,16 +23,16 @@
 ## Summary of proposals’ behavior
 | Original expression | [Proposal 0 (minimal F#)](https://github.com/tc39/proposal-pipeline-operator/) | [Proposal 1 (F# pipes + `await`)](https://github.com/valtech-nyc/proposal-fsharp-pipelines/) | [Proposal 2 (Hack pipes)](https://github.com/js-choi/proposal-hack-pipes/) |
 | --- | --- | --- | --- |
-| `o.m(x)` | `x \|> o.m` | `x \|> o.m` | `x \|> o.m(#)` |
-| `o.m(0, x)` | `x \|> y=>o.m(0, y)` | `x \|> y=>o.m(0, y)` | `x \|> o.m(0, #)` |
-| `new o.m(x)` | `x \|> y=>new o.m(y)` | `x \|> y=>new o.m(y)` | `x \|> new o.m(#)` |
-| `o[x]` | `x \|> y=>o[x]` | `x \|> y=>o[y]` | `x \|> o[#]` |
-| `x[i]` | `x \|> y=>x[i]` | `x \|> y=>y[i]` | `x \|> #[i]` |
-| `x + 1` | `x \|> y=>y + 1` | `x \|> y=>y + 1` | `x \|> # + 1` |
-| `[0, x]` | `x \|> y=>[0, y]` | `x \|> y=>[0, y]` | `x \|> [0, #]` |
-| `{ key: x }` | `x \|> y=>({ key: y })` | `x \|> y=>({ key: y })` | `x \|> { key: # }` |
-| `await o.m(x)` | Not supported | `x \|> o.m \|> await` | `x \|> await o.m(#)` |
-| `yield o.m(x)` | Not supported | Not supported | `x \|> (yield o.m(#))` |
+| `o.m(x)` | `x \|> o.m` | `x \|> o.m` | `x \|> o.m(%)` |
+| `o.m(0, x)` | `x \|> y=>o.m(0, y)` | `x \|> y=>o.m(0, y)` | `x \|> o.m(0, %)` |
+| `new o.m(x)` | `x \|> y=>new o.m(y)` | `x \|> y=>new o.m(y)` | `x \|> new o.m(%)` |
+| `o[x]` | `x \|> y=>o[x]` | `x \|> y=>o[y]` | `x \|> o[%]` |
+| `x[i]` | `x \|> y=>x[i]` | `x \|> y=>y[i]` | `x \|> %[i]` |
+| `x + 1` | `x \|> y=>y + 1` | `x \|> y=>y + 1` | `x \|> % + 1` |
+| `[0, x]` | `x \|> y=>[0, y]` | `x \|> y=>[0, y]` | `x \|> [0, %]` |
+| `{ key: x }` | `x \|> y=>({ key: y })` | `x \|> y=>({ key: y })` | `x \|> { key: % }` |
+| `await o.m(x)` | Not supported | `x \|> o.m \|> await` | `x \|> await o.m(%)` |
+| `yield o.m(x)` | Not supported | Not supported | `x \|> (yield o.m(%))` |
 
 ## Proposal 0: Minimal F# style
 [Minimal-F#-style **explainer**](https://github.com/tc39/proposal-pipeline-operator//blob/master/README.md)\
@@ -95,10 +95,10 @@ anArray => (anArray
 
 The Hack style `|>` evaluates the left-hand side and assigns it to a temporary binding scoped to the right-hand side. First proposed in [issue #84](https://github.com/tc39/proposal-pipeline-operator/issues/84). It has also been called “topic”, “binding”, “placeholder”, and “parameterized” style.
 
-- Pipe to any expression using an explicit placeholder token `?`
+- Pipe to any expression using an explicit placeholder token `%`
 - Placeholder token can go where any normal variable can go
 - Placeholder token might be `?` or `%` or `@` or `#` (see [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91))
-- No tacit unary function calls, need to add `(?)` to their ends
+- No tacit unary function calls, need to add `(%)` to their ends
 - Handles `await` and `yield` expressions without special extra syntax
 - Forward compatible with both split mix (Proposal 3) and smart mix (Proposal 4)
 
@@ -106,32 +106,32 @@ The Hack style `|>` evaluates the left-hand side and assigns it to a temporary b
 
 ```js
 // Basic Usage
-x |> f(?)     //-->   f(x)
-x |> f(y)(?)  //-->   f(y)(x)
+x |> f(%)     //-->   f(x)
+x |> f(y)(%)  //-->   f(y)(x)
 x |> f        //-->   Syntax Error
 
 // 2+ Arity Usage
-x |> f(?,10)   //-->  f(x,10)
+x |> f(%,10)   //-->  f(x,10)
 
 // Async Solution (Note this would not require special casing)
-x |> await f(?)          //-->  await f(x)
-x |> await f(?) |> g(?)  //-->  g(await f(x))
+x |> await f(%)          //-->  await f(x)
+x |> await f(%) |> g(%)  //-->  g(await f(x))
 
 // Other Expressions
-f(x) |> ?.data           //-->  f(x).data
-f(x) |> ?[?.length-1]    //-->  let temp=f(x), temp[temp.length-1]
-f(x) |> { result: ? }    //-->  { result: f(x) }
+f(x) |> %.data           //-->  f(x).data
+f(x) |> %[%.length-1]    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |> { result: % }    //-->  { result: f(x) }
 
 // Complex example
 anArray => anArray
- |> pickEveryN(?, 2)
- |> ?.filter(...)
- |> makeQuery(?)
- |> await readDB(?, config)
- |> extractRemoteUrl(?)
- |> await fetch(?)
- |> parse(?)
- |> console.log(?);
+ |> pickEveryN(%, 2)
+ |> %.filter(...)
+ |> makeQuery(%)
+ |> await readDB(%, config)
+ |> extractRemoteUrl(%)
+ |> await fetch(%)
+ |> parse(%)
+ |> console.log(%);
 ```
 
 ## <del>Proposal 3: Split mix</del>
@@ -140,7 +140,7 @@ Since both F# and Hack style proposals have desirable properties, it’s worth c
 
 - Requires browser vendors to agree to implement two similar pipe operators, so nobody is currently backing this proposal
 - One operator for expressions with placeholder tokens (Hack style), e.g., `|>` or `|:`
-    - Pipe to any expression using an explicit placeholder token `?`
+    - Pipe to any expression using an explicit placeholder token `%`
     - Placeholder token can go where any normal variable can go
 - Placeholder token might be `?` or `%` or `@` or `#` (see [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91))
     - Handles `await` and `yield` expressions without special extra syntax
@@ -150,31 +150,31 @@ Since both F# and Hack style proposals have desirable properties, it’s worth c
 ```js
 // Basic Usage
 x |>> f     //-->   f(x)
-x |> f(?)  //-->   f(x)
+x |> f(%)  //-->   f(x)
 
 x |>> f(y)     //-->   f(y)(x)
-x |> f(y)(?)  //-->   Syntax Error
+x |> f(y)(%)  //-->   Syntax Error
 
 // 2+ Arity Usage
-x |> f(?, 10)   //-->  f(x,10)
+x |> f(%, 10)   //-->  f(x,10)
 
 // Async solution (does not require special casing)
-x |> await f(?)       //-->  await f(x)
-x |> await f(?) |> g  //-->  g(await f(x))
+x |> await f(%)       //-->  await f(x)
+x |> await f(%) |> g  //-->  g(await f(x))
 
 // Other expressions
-f(x) |> ?.data           //-->  f(x).data
-f(x) |> ?[?.length-1]    //-->  let temp=f(x), temp[temp.length-1]
-f(x) |> { result: ? }    //-->  { result: f(x) }
+f(x) |> %.data           //-->  f(x).data
+f(x) |> %[%.length-1]    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |> { result: % }    //-->  { result: f(x) }
 
 // Complex example
 anArray => anArray
- |> pickEveryN(?, 2)
- |> ?.filter(...)
+ |> pickEveryN(%, 2)
+ |> %.filter(...)
  |>> makeQuery
- |> await readDB(?, config)
+ |> await readDB(%, config)
  |>> extractRemoteUrl
- |>> await fetch(?)
+ |>> await fetch(%)
  |>> parse
  |>> console.log;
 ```
@@ -186,7 +186,7 @@ anArray => anArray
 - This proposal was **withdrawn** in favor of Hack style, which is forward compatible with this proposal
 - Combines features of the two main proposals into a single operator
 - Topic/Hack style:
-    - Pipe to any expression using an explicit placeholder token `?`
+    - Pipe to any expression using an explicit placeholder token `%`
     - Placeholder token can go where any normal variable can go
     - Placeholder token might be `?` or `%` or `@` or `#` (see [issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91))
     - Handles `await` and `yield` expressions without special extra syntax
@@ -196,39 +196,39 @@ anArray => anArray
     - The cannot contain parentheses, brackets, braces, the placeholder token, or other operators
 - Syntax error when body of pipeline does not match either style
     - Ensures easy distinguishability between topic mode and F# mode
-    - `x |> f(a, b)` is invalid and must be disambiguated into `x |> f(?, a, b)`, `x |> f(a, ?, b)`, `x |> f(a, b, ?)`, or `x |> f(a, b)(?)`
+    - `x |> f(a, b)` is invalid and must be disambiguated into `x |> f(%, a, b)`, `x |> f(a, %, b)`, `x |> f(a, b, %)`, or `x |> f(a, b)(%)`
 - If body of pipeline is currently written in F# style, and you realize you want to do something else to it, you must shift it to Hack style;  
   it’s a compile-time syntax error if you forget
 
 ```js
 // Basic Usage
 x |> f     //-->   f(x)
-x |> f(?)  //-->   f(x)
+x |> f(%)  //-->   f(x)
 
 // 2+ Arity Usage
 x |> f(y)     //-->   Syntax Error
-x |> f(y, ?)  //-->   f(y, x)
-x |> f(?, y)  //-->   f(x, y)
-x |> f(y)(?)  //-->   f(y)(x)
+x |> f(y, %)  //-->   f(y, x)
+x |> f(%, y)  //-->   f(x, y)
+x |> f(y)(%)  //-->   f(y)(x)
 
 // Async Solution (Note this would not require special casing)
-x |> await f(?)       //-->  await f(x)
-x |> await f(?) |> g  //-->  g(await f(x))
+x |> await f(%)       //-->  await f(x)
+x |> await f(%) |> g  //-->  g(await f(x))
 
 // Arbitrary Expressions
-f(x) |> ?.data           //-->  f(x).data
-f(x) |> ?[?.length-1]    //-->  let temp=f(x), temp[temp.length-1]
-f(x) |> { result: ? }    //-->  { result: f(x) }
+f(x) |> %.data           //-->  f(x).data
+f(x) |> %[%.length-1]    //-->  let temp=f(x), temp[temp.length-1]
+f(x) |> { result: % }    //-->  { result: f(x) }
 
 // Complex Example
 anArray => anArray
- |> pickEveryN(?, 2)
- |> ?.filter($ => $ > 0)
+ |> pickEveryN(%, 2)
+ |> %.filter($ => $ > 0)
  |> makeQuery
- |> await readDB(?, config)
+ |> await readDB(%, config)
  |> extractRemoteUrl
- |> await fetch(?)
+ |> await fetch(%)
  |> parse
- |> new User.Result(?)
+ |> new User.Result(%)
  |> console.log;
 ```
