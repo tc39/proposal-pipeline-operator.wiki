@@ -1,6 +1,6 @@
-Hack pipes use **topic references** as **placeholders** in their pipes’ **RHS bodies**. The body expressions essentially acts as an inner lexical scope, in which the placeholder is statically bound to their left-hand side’s (LHS) value, once the LHS is evaluated. This allows the RHS to be **any expression**, not only simple unary function calls; you simply **write the code you would have** without pipes, but now you can **chain them like in jQuery**.
+Hack pipes use **topic references** as **placeholders** in their pipes’ RHS bodies. The body expressions essentially acts as an inner lexical scope, in which the placeholder is statically bound to their left-hand side’s (LHS) value, once the LHS is evaluated. This allows the RHS to be any expression, not only simple unary function calls; you simply **write the code you would have without pipes, but now you can postfix-chain the expressions like in jQuery or other [fluent interfaces](https://en.wikipedia.org/wiki/Fluent_interface).
 
-**Assuming** that Hack pipes are **chosen** by TC39, the placeholder’s spelling would need to be **bikeshedded**. Possible spellings can be sorted into **four categories**: special variables, nullary operators, prefixed keywords, and called keywords.
+Assuming that Hack pipes are chosen by TC39, the placeholder’s spelling would need to be **bikeshedded**. Possible spellings can be sorted into four categories: special variables, nullary operators, prefixed keywords, and called keywords.
 
 (Note from [@js-choi](https://github.com/js-choi): As of 2021-09-13, the **current frontrunners** are **`^`, `%`, and `var`**.)
 
