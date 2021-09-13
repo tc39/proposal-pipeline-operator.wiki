@@ -2,7 +2,7 @@ Hack pipes use **topic references** as **placeholders** in their pipes’ **RHS 
 
 **Assuming** that Hack pipes are **chosen** by TC39, the placeholder’s spelling would need to be **bikeshedded**. Possible spellings can be sorted into **four categories**: special variables, nullary operators, prefixed keywords, and called keywords.
 
-(Note from [@js-choi](https://github.com/js-choi): As of 2021-09-13, the current frontrunners are `^`, `%`, and `var`.)
+(Note from [@js-choi](https://github.com/js-choi): As of 2021-09-13, the **current frontrunners** are **`^`, `%`, and `var`**.)
 
 ## Nullary operators
 **Nullary operators** cannot shadow outer-context variables, which is good, but there are no more single-ASCII operators; double-ASCII operators may be less visually readable than privileged variable, forming an “ASCII soup”. They may be statically validated at compile time with early `SyntaxError`s. Non-ASCII [Unicode syntax characters](https://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5B%3APattern_Syntax%3A%5D&g=&i=) can may be visually well readable and/or aesthetically pleasing, but more dif&shy;fi&shy;cult to input; a [TC39 member has already stated that non-ASCII operators probably would be categorically rejected by TC39](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-364199746).
