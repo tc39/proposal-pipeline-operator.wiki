@@ -2,11 +2,8 @@ Hack pipes use **topic references** as **placeholders** in their pipes’ **RHS 
 
 **Assuming** that Hack pipes are **chosen** by TC39, the placeholder’s spelling would need to be **bikeshedded**. Possible spellings can be sorted into **four categories**: special variables, nullary operators, prefixed keywords, and called keywords.
 
+## Nullary operators
 **Nullary operators** cannot shadow outer-context variables, which is good, but there are no more single-ASCII operators; double-ASCII operators may be less visually readable than privileged variable, forming an “ASCII soup”. They may be statically validated at compile time with early `SyntaxError`s. Non-ASCII [Unicode syntax characters](https://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5B%3APattern_Syntax%3A%5D&g=&i=) can may be visually well readable and/or aesthetically pleasing, but more dif&shy;fi&shy;cult to input; a [TC39 member has already stated that non-ASCII operators probably would be categorically rejected by TC39](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-364199746).
-
-**Prefixed keywords** have not been specifically proposed yet, but they are still a possibility—cf. the use of `?this` in https://github.com/tc39/proposal-partial-application/issues/23. Ditto for called keywords—cf. the use of `const(…)` in https://github.com/tc39/proposal-pipeline-operator/issues/95 and [gilbert/proposal-temporary-bindings](https://github.com/gilbert/proposal-temporary-bindings)—and called keywords may also allow a future extension to the syntax for explicit parameterization/binding.
-
-**Special variables** can be terse, but choosing one would be an unprecedented privileging of a valid variable name in syntax. A special variable would lexically clobber any outer-scope variable of the same name, which may be an unexpected footgun. At least one TC39 member, [@ljharb](https://github.com/ljharb) of Node.js, has expressed strong disapproval of variable identifiers for this reason. They cannot be statically validated at compile time.
 
 Token | Typing | Terseness | Readability | Notes | TC39 members
 :-: | - | - | - | - | -
@@ -20,10 +17,23 @@ Token | Typing | Terseness | Readability | Notes | TC39 members
 `^^` | Very easy. | Terse. | Visually small → dif&shy;fi&shy;cult to read? | Noisier with bitwise xor `^`. | [@ljharb: Finds confusing](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362946212).
 `><` | Very easy. | Terse. | Poorly distinguishable. Some&shy;what noisy. | Noise due to frequently nearby pipes `\|>`, as well as with less-than `<`, and greater-than `>`. |  | 
 `<>` | Very easy. | Terse. | ″″ | ″″ Also [conflicts with JSX and E4X](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349). | [@ljharb: Probably against](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349).
-`$` | Very easy. | Very terse. | Very dis&shy;tin&shy;guish&shy;able <small>except where an outer `$` is also being used</small>. | <p>Special variable. Not statically analyzable; would shadow outer `$`.<p>Already used by jQuery. | [@ljharb: Strongly against](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362982493).
-`$_` | Easy. | Terse. | Slightly noisy but still read&shy;able. | <p>Special variable. Not statically analyzable.<p>Resembles Perl/Ruby/PowerShell’s topic variable. | <p>[@ljharb: Strongly against](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362982493).<p>[@rbuckton: Familar with, neutral](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-363917457)?
 `#` | Very easy. | Very terse. | Very dis&shy;tin&shy;guish&shy;able. <small>Less read&shy;able near private [class fields](https://github.com/tc39/proposal-class-fields) and [immutable records/tuples](https://github.com/tc39/proposal-record-tuple/)?</small> | <p>Ambiguous with hash-style [tuples](https://github.com/tc39/proposal-record-tuple/) `#[ ]` but not with bar-style tuples `[\| \|]`.<p>Unambiguous with private fields `this.#x`. Also unam&shy;biguous with [@wycats’s shorthand syntax `#x`](https://github.com/tc39/proposal-class-fields/issues/21). | <p>[@littledan: Neutral](http://logs.libuv.org/tc39/2018-02-10).<p>[@tabatkins: Neutral, slightly aesthetically favored over `%`.](https://github.com/js-choi/proposal-hack-pipes/issues/2#issuecomment-849179767)
 `@` | Very easy. | Very terse. | Very dis&shy;tin&shy;guish&shy;able. <small>Less read&shy;able near [class decorators](https://github.com/tc39/proposal-decorators).</small> | `@(expression)` is ambiguous with decorators. | <p>[@littledan: Neutral, about the same as with `#`](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-364741618).
 Pre&shy;fixed key&shy;words<br>E.g., `?const`<br> | Easy. | Very verbose. | Distinguish&shy;able? | Cf. [syntactic partial application’s `?this`](https://github.com/tc39/proposal-partial-application/issues/23). |
 Called key&shy;words<br>E.g., `const()` | Easy. | Very verbose. | Distinguish&shy;able? | Cf. [temporary bindings’ `const(…)`](https://github.com/tc39/proposal-pipeline-operator/issues/95). May be extendible to an explicitly parameterized form: `const()` with no explicit binding, `const($)` with an earlier explicit `$` binding, etc. |
 `^^` | Easy . | Terse. | Visually small → dif&shy;fi&shy;cult to read? | Noisier with bitwise xor `^`. | [@ljharb: Finds confusing](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362946212). [@jamiebuilds: Likes.](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-909639769)
+
+## Keywords
+Some **keywords** could be reused.
+
+Token | Typing | Terseness | Readability | Notes | TC39 members
+:-: | - | - | - | - | -
+`var` | Easy. | Not terse. | May be visually confusing with `var` declarations. | Not syntactically ambiguous with `var` declarations. |
+
+## Special variables
+**Special variables** can be terse, but choosing one would be an unprecedented privileging of a valid variable name in syntax. A special variable would lexically clobber any outer-scope variable of the same name, which may be an unexpected footgun. At least one TC39 member, [@ljharb](https://github.com/ljharb) of Node.js, has expressed strong disapproval of variable identifiers for this reason. They cannot be statically validated at compile time.
+
+Token | Typing | Terseness | Readability | Notes | TC39 members
+:-: | - | - | - | - | -
+`$` | Very easy. | Very terse. | Very dis&shy;tin&shy;guish&shy;able <small>except where an outer `$` is also being used</small>. | <p>Special variable. Not statically analyzable; would shadow outer `$`.<p>Already used by jQuery. | [@ljharb: Strongly against](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362982493).
+`$_` | Easy. | Terse. | Slightly noisy but still read&shy;able. | <p>Special variable. Not statically analyzable.<p>Resembles Perl/Ruby/PowerShell’s topic variable. | <p>[@ljharb: Strongly against](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362982493).<p>[@rbuckton: Familar with, neutral](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-363917457)?
