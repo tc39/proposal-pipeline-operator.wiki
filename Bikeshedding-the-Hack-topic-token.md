@@ -33,7 +33,7 @@ Token | Typing | Terseness | Readability | Notes | TC39 opinions
 `var` | Easy. | Not terse. | May be visually confusing with `var` declarations. | Not syntactically ambiguous with `var` declarations. |
 
 ## Special variables
-**Special variables** can be terse, but choosing one would be an unprecedented privileging of a valid variable name in syntax. A special variable would lexically clobber any outer-scope variable of the same name, which may be an unexpected footgun. At least one TC39 member, [@ljharb](https://github.com/ljharb) of Node.js, has expressed strong disapproval of variable identifiers for this reason. They cannot be statically validated at compile time.
+**Special variables** can be terse, but choosing one would be an unprecedented privileging of a valid variable name in syntax. A special variable would lexically clobber any outer-scope variable of the same name, which may be an unexpected footgun. At least one TC39 member, [@ljharb](https://github.com/ljharb), has expressed strong disapproval of variable identifiers for this reason. They cannot be statically validated at compile time.
 
 Token | Typing | Terseness | Readability | Notes | TC39 opinions
 :-: | - | - | - | - | -
