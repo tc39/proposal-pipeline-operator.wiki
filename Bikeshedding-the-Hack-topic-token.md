@@ -25,7 +25,7 @@ Some **keywords** could be reused.
 
 Token | Typing | Terseness | Readability | Notes | TC39 opinions
 :-: | - | - | - | - | -
-`var` | Easy. | Not terse. | May be visually confusing with `var` declarations. | Not syntactically ambiguous with `var` declarations. |
+`var` | Easy. | Not terse. | May be visually confusing with `var` declarations. | Might be syntactically ambiguous with `var` declarations inside `do` expressions inside pipe bodies (e.g., `x |> do { var[y] = 0; }`). |
 Pre&shy;fixed key&shy;words<br>E.g., `?const`<br> | Easy. | Very verbose. | Distinguish&shy;able? | Cf. [syntactic partial application’s `?this`](https://github.com/tc39/proposal-partial-application/issues/23). |
 Called key&shy;words<br>E.g., `const()` | Easy. | Very verbose. | Distinguish&shy;able? | Cf. [temporary bindings’ `const(…)`](https://github.com/tc39/proposal-pipeline-operator/issues/95). May be extendible to an explicitly parameterized form: `const()` with no explicit binding, `const($)` with an earlier explicit `$` binding, etc. |
 
