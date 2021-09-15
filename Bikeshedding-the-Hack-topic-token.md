@@ -2,37 +2,32 @@ Hack pipes use **topic references** as **placeholders** in their pipes’ RHS bo
 
 Assuming that Hack pipes are chosen by TC39, the placeholder’s spelling would need to be **bikeshedded**. Possible spellings can be sorted into four categories: nullary operators, keywords, and special variables (although any special variable would be likely be blocked by several TC39 members).
 
-## Nullary operators
-**Nullary operators** cannot shadow outer-context variables, which is good, but there are no more single-ASCII operators; double-ASCII operators may be less visually readable than privileged variable, forming an “ASCII soup”. They may be statically validated at compile time with early `SyntaxError`s. Non-ASCII [Unicode syntax characters](https://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5B%3APattern_Syntax%3A%5D&g=&i=) can may be visually well readable and/or aesthetically pleasing, but more dif&shy;fi&shy;cult to input; a [TC39 member has already stated that non-ASCII operators probably would be categorically rejected by TC39](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-364199746).
+## Current possibilities
 
 Token | Typing | Terseness | Readability | Notes | TC39 opinions
 :-: | - | - | - | - | -
 `^` | Easy (but see notes). | Very terse. | Very distinguish&shy;able,<br>even more than `%`.<br><small>Less read&shy;able near bitwise-xor operations (but this is a very rare operation).</small> | <p>Many non-English keyboard layouts use their ^ key as a [dead key](https://en.wikipedia.org/wiki/Dead_key) for inserting [circumflex letters](https://en.wikipedia.org/wiki/Circumflex). However, this is not a big problem: an [investigation about ^ keys by @jamiebuilds](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-918511637) found that these keyboard layouts generally insert `^` directly if **not followed by a vowel**, and the topic token would **never be followed by a letter**.<p>Unambiguous with bitwise xor `^`.<p>The arrow points “upwards” at the previous value. | [@jamiebuilds: Likes.](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-909639769)
 `%` | Very easy. | Very terse. | Very distinguish&shy;able. <small>Less read&shy;able near remainder operations (but this is a relatively uncommon operation).</small> | <p>Unambiguous with remainder `%`.<p>Resembles [printf format strings](https://en.wikipedia.org/wiki/Printf_format_string).<p>Resembles [Clojure’s `#(%)` expressions](https://clojure.org/reference/reader). | [@tabatkins: Neutral, slightly aesthetically favored less than `#`.](https://github.com/js-choi/proposal-hack-pipes/issues/2#issuecomment-849179767) |
-<del>`#`</del> | Very easy. | Very terse. | Very dis&shy;tin&shy;guish&shy;able. <small>Less read&shy;able near private [class fields](https://github.com/tc39/proposal-class-fields) and [immutable records/tuples](https://github.com/tc39/proposal-record-tuple/)?</small> | <p>Ambiguous with hash-style [tuples](https://github.com/tc39/proposal-record-tuple/) `#[ ]` but not with bar-style tuples `[\| \|]`.<p>Unambiguous with private fields `this.#x`. Also unam&shy;biguous with [@wycats’s shorthand syntax `#x`](https://github.com/tc39/proposal-class-fields/issues/21). | <p>[@littledan: Neutral](http://logs.libuv.org/tc39/2018-02-10).<p>[@tabatkins: Neutral, slightly aesthetically favored over `%`.](https://github.com/js-choi/proposal-hack-pipes/issues/2#issuecomment-849179767)
-<del>`@`</del> | Very easy. | Very terse. | Very dis&shy;tin&shy;guish&shy;able. <small>Less read&shy;able near [class decorators](https://github.com/tc39/proposal-decorators).</small> | `@(expression)` is ambiguous with decorators. | <p>[@littledan: Neutral, about the same as with `#`](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-364741618).
-<del>`?`</del> | Very easy. | Very terse. | Difficult to read with conditional, nullish-coalescing, and optional-chaining operators.  | <p>Might actually be ambiguous with other `?`-using operators.<p>Definitely ambiguous with [partial-application placeholder](https://github.com/tc39/proposal-partial-application) but [might obviate need for partial application](https://github.com/tc39/proposal-pipeline-operator/issues/89#issuecomment-363463233) anyway. (See [pipe functions](https://github.com/js-choi/proposal-hack-pipes/blob/main/README.md#hack-pipe-functions).) | <p>[@littledan: Preferred option](https://github.com/tc39/proposal-pipeline-operator/issues/89#issuecomment-363263480); also [might reduce yuck factor for some other TC39 opinions?](https://freenode.logbot.info/tc39/20210308#c7180471)<p>[@zenparsing: Against](https://github.com/tc39/proposal-pipeline-operator/issues/89#issuecomment-363470405)?
+`##` | Very easy. | Somewhat terse. | Somewhat distinguishable. | | |
+`::` | Very easy. | Somewhat terse. | Somewhat distinguishable. | Might conflict with other Stage-1 proposals. | |
+`><` | Very easy. | Terse. | Poorly distinguishable. Some&shy;what noisy. | Noise due to frequently nearby pipes `\|>`, as well as with less-than `<`, and greater-than `>`. |  | 
+`<>` | Very easy. | Terse. | ″″ | ″″ Also [conflicts with JSX and E4X](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349). | [@ljharb: Probably against](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349).
 `<?>` | Easy. | Verbose. | Very distinguish&shy;able. | | [@ljharb: First proposer; no opinion yet](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362946212).
 `{?}` | Easy. | Verbose. | Very distinguish&shy;able. | Possibly conflicts with [higher-order functional operators](proposal-functional-operators). | ″″
 `(?)` | Easy. | Verbose. | Poorly dis&shy;tin&shy;guish&shy;able. | Dif&shy;fi&shy;cult to distinguish from parenthesized expression? Would be unmotivated complexity if syntactic partial application not done. | [@zenparsing: Against.](https://github.com/tc39/proposal-pipeline-operator/issues/89#issuecomment-363414895)
-<del>`•`, `■`, `◊`, `†`, `‡`, `⁂`, `⊥`, `★`, `☆`, `⌘`, `⎆`, `⬡`, `☃`,<br>…</del> | Dif&shy;fi&shy;cult. | Very terse. | Very distinguish&shy;able. | No precedent for non-ASCII syntax, although [other languages have tried to mitigate dif&shy;fi&shy;culty of non-ASCII input](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-364110433). Numerous possible tokens; see [list of Unicode syntax characters](https://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5B%3APattern_Syntax%3A%5D&g=&i=). | [@ljharb: Probably against](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349); comments that all non-ASCII symbols are probably nonstarters for TC39.
-`><` | Very easy. | Terse. | Poorly distinguishable. Some&shy;what noisy. | Noise due to frequently nearby pipes `\|>`, as well as with less-than `<`, and greater-than `>`. |  | 
-`<>` | Very easy. | Terse. | ″″ | ″″ Also [conflicts with JSX and E4X](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349). | [@ljharb: Probably against](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349).
-`^^` | Easy . | Terse. | Visually small → dif&shy;fi&shy;cult to read? | Noisier with bitwise xor `^`. | [@ljharb: Finds confusing](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362946212). [@jamiebuilds: Likes.](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-909639769)
+Pre&shy;fixed key&shy;words<br>E.g., `?const`<br> | Easy. | Very verbose. | Not very distinguishable from overloaded keyword. | Cf. [syntactic partial application’s `?this`](https://github.com/tc39/proposal-partial-application/issues/23). |
+Called key&shy;words<br>E.g., `const()` | Easy. | Very verbose. | Not very distinguishable from overloaded keyword. | Cf. [temporary bindings’ `const(…)`](https://github.com/tc39/proposal-pipeline-operator/issues/95). May be extendible to an explicitly parameterized form: `const()` with no explicit binding, `const($)` with an earlier explicit `$` binding, etc. |
+Key&shy;word pseudo-pro&shy;per&shy;ties<br>E.g., `var.$` | Easy. | Very verbose. | Not very distinguishable from overloaded keyword. | 
 
-## Keywords
-Some **keywords** could be reused.
-
-Token | Typing | Terseness | Readability | Notes | TC39 opinions
-:-: | - | - | - | - | -
-`var` | Easy. | Not terse. | May be visually confusing with `var` declarations. | Might be syntactically ambiguous with `var` declarations inside `do` expressions inside pipe bodies (e.g., `x \|> do { var[y] = 0; }`). |
-Pre&shy;fixed key&shy;words<br>E.g., `?const`<br> | Easy. | Very verbose. | Distinguish&shy;able? | Cf. [syntactic partial application’s `?this`](https://github.com/tc39/proposal-partial-application/issues/23). |
-Called key&shy;words<br>E.g., `const()` | Easy. | Very verbose. | Distinguish&shy;able? | Cf. [temporary bindings’ `const(…)`](https://github.com/tc39/proposal-pipeline-operator/issues/95). May be extendible to an explicitly parameterized form: `const()` with no explicit binding, `const($)` with an earlier explicit `$` binding, etc. |
-
-## Special variables
-**Special variables** can be terse, but choosing one would be an unprecedented privileging of a valid variable name in syntax. A special variable would lexically clobber any outer-scope variable of the same name, which may be an unexpected footgun. At least one TC39 member, [@ljharb](https://github.com/ljharb), has expressed strong disapproval of variable identifiers for this reason. They cannot be statically validated at compile time.
-
-Token | Typing | Terseness | Readability | Notes | TC39 opinions
-:-: | - | - | - | - | -
-<del>`$`</del> | Very easy. | Very terse. | Very dis&shy;tin&shy;guish&shy;able <small>except where an outer `$` is also being used</small>. | <p>Special variable. Not statically analyzable; would shadow outer `$`.<p>Already used by jQuery. | [@ljharb: Strongly against](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362982493) due to accidental shadowing risk.
-<del>`$_`</del> | Easy. | Terse. | Slightly noisy but still read&shy;able. | <p>Special variable. Not statically analyzable.<p>Resembles Perl/Ruby/PowerShell’s topic variable. | <p>[@ljharb: Strongly against](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362982493) for similar reasons.<p>[@rbuckton: Familar with, neutral](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-363917457)?
+## Disqualified tokens
+Token | Disqualification reason
+:-: | -
+`@` | `@(expression)` is ambiguous with decorators.
+`#` | `#[0]` is ambiguous with tuples.
+`?` | Very confusing with conditional `?` `:` and nullish coalescing `??` (and also with optional chaining `.?`).
+`var` | `var[x] = y` is ambiguous in do expressions: `a \|> do { var[x] = y }`.
+`$` | May unexpectedly shadow outer variables; [@ljharb would always block in TC39 for this reason](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-919272691).
+`_` | ″
+`$_` | ″
+`it` | ″
+Non-ASCII symbols | Almost certainly would be rejected by TC39.
