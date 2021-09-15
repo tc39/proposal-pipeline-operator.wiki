@@ -10,8 +10,8 @@ Token | Typing | Terseness | Readability | Notes | TC39 opinions
 `%` | Very easy. | Very terse. | Very distinguish&shy;able. <small>Less read&shy;able near remainder operations (but this is a relatively uncommon operation).</small> | <p>Unambiguous with remainder `%`.<p>Resembles [printf format strings](https://en.wikipedia.org/wiki/Printf_format_string).<p>Resembles [Clojure’s `#(%)` expressions](https://clojure.org/reference/reader). | [@tabatkins: Neutral, slightly aesthetically favored less than `#`.](https://github.com/js-choi/proposal-hack-pipes/issues/2#issuecomment-849179767) |
 `##` | Very easy. | Somewhat terse. | Somewhat distinguishable. | | |
 `::` | Very easy. | Somewhat terse. | Somewhat distinguishable. | Might conflict with other Stage-1 proposals. | |
-`><` | Very easy. | Terse. | Poorly distinguishable. Some&shy;what noisy. | Noise due to frequently nearby pipes `\|>`, as well as with less-than `<`, and greater-than `>`. |  | 
-`<>` | Very easy. | Terse. | ″″ | ″″ Also [conflicts with JSX and E4X](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349). | [@ljharb: Probably against](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349).
+`><` | Very easy. | Somewhat terse. | Poorly distinguishable. Some&shy;what noisy. | Noise due to frequently nearby pipes `\|>`, as well as with less-than `<`, and greater-than `>`. |  | 
+`<>` | Very easy. | Somewhat terse. | ″″ | ″″ Also [conflicts with JSX and E4X](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349). | [@ljharb: Probably against](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349).
 `<?>` | Easy. | Verbose. | Very distinguish&shy;able. | | [@ljharb: First proposer; no opinion yet](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362946212).
 `{?}` | Easy. | Verbose. | Very distinguish&shy;able. | Possibly conflicts with [higher-order functional operators](proposal-functional-operators). | ″″
 `(?)` | Easy. | Verbose. | Poorly dis&shy;tin&shy;guish&shy;able. | Dif&shy;fi&shy;cult to distinguish from parenthesized expression? Would be unmotivated complexity if syntactic partial application not done. | [@zenparsing: Against.](https://github.com/tc39/proposal-pipeline-operator/issues/89#issuecomment-363414895)
@@ -27,7 +27,7 @@ Token | Disqualification reason
 `?` | Very confusing with conditional `?` `:` and nullish coalescing `??` (and also with optional chaining `.?`).
 `var` | `var[x] = y` is ambiguous in do expressions: `a \|> do { var[x] = y }`.
 `$` | May unexpectedly shadow outer variables; [@ljharb would always block in TC39 for this reason](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-919272691).
-`_` | ″
-`$_` | ″
-`it` | ″
+`_` | ″″
+`$_` | ″″
+`it` | ″″
 Non-ASCII symbols | Almost certainly would be rejected by TC39.
