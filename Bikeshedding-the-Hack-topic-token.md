@@ -24,7 +24,7 @@ Token | Disqualification reason
 :-: | -
 `@` | `@(expression)` is ambiguous with decorators.
 `#` | `#[0]` is ambiguous with tuples.
-`?` | Very confusing with conditional `?` `:` and nullish coalescing `??` (and also with optional chaining `.?`).
+`?` | Very confusing with conditional `?` `:` and nullish coalescing `??`<br>(and also with optional chaining `.?`).
 `var` | `var[x] = y` is ambiguous in do expressions: `a \|> do { var[x] = y }`.
 `$` | May unexpectedly shadow outer variables; [@ljharb would always block in TC39 for this reason](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-919272691).
 `_` | ″″
