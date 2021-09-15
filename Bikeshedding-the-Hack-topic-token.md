@@ -10,6 +10,7 @@ Token | Typing | Terseness | Readability | Notes | TC39 opinions
 `%` | Very easy. | Very terse. | Very distinguish&shy;able. <small>Less read&shy;able near remainder operations (but this is a relatively uncommon operation).</small> | <p>Unambiguous with remainder `%`.<p>Resembles [printf format strings](https://en.wikipedia.org/wiki/Printf_format_string).<p>Resembles [Clojure’s `#(%)` expressions](https://clojure.org/reference/reader). | [@tabatkins: Neutral.](https://github.com/js-choi/proposal-hack-pipes/issues/2#issuecomment-849179767) |
 `##` | Very easy. | Somewhat terse. | Distinguishable except with `#` private fields. | | |
 `::` | Very easy. | Somewhat terse. | Distinguishable except in `?` `:` conditional expressions. | Might conflict with other Stage-1 proposals. | |
+`@@` | Very easy. | Somewhat terse. | Distinguishable except near `@` decorator expressions. | | |
 `><` | Very easy. | Somewhat terse. | Poorly distinguishable. Some&shy;what noisy. | Noise due to frequently nearby pipes `\|>`, as well as with less-than `<`, and greater-than `>`. |  | 
 `<>` | Very easy. | Somewhat terse. | ″″ | ″″ Also [conflicts with JSX and E4X](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349). | [@ljharb: Probably against](https://github.com/tc39/proposal-pipeline-operator/issues/75#issuecomment-360332349).
 `<?>` | Easy. | Verbose. | Very distinguish&shy;able. | | [@ljharb: First proposer; no opinion yet](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362946212).
