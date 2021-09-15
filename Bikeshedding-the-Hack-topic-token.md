@@ -16,8 +16,8 @@ Token | Typing | Terseness | Readability | Notes | TC39 opinions
 `<?>` | Easy. | Verbose. | Very distinguish&shy;able. | | [@ljharb: First proposer; no opinion yet](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-362946212).
 `{?}` | Easy. | Verbose. | Very distinguish&shy;able. | Possibly conflicts with [higher-order functional operators](proposal-functional-operators). | ″″
 `(?)` | Easy. | Verbose. | Poorly dis&shy;tin&shy;guish&shy;able. | Dif&shy;fi&shy;cult to distinguish from parenthesized expression? Would be unmotivated complexity if syntactic partial application not done. | [@zenparsing: Against.](https://github.com/tc39/proposal-pipeline-operator/issues/89#issuecomment-363414895)
-Pre&shy;fixed key&shy;words<br>E.g., `?const`<br> | Easy. | Very verbose. | Not very distinguishable from overloaded keyword. | Cf. [syntactic partial application’s `?this`](https://github.com/tc39/proposal-partial-application/issues/23). |
-Called key&shy;words<br>E.g., `const()` | Easy. | Very verbose. | Not very distinguishable from overloaded keyword. | Cf. [temporary bindings’ `const(…)`](https://github.com/tc39/proposal-pipeline-operator/issues/95). May be extendible to an explicitly parameterized form: `const()` with no explicit binding, `const($)` with an earlier explicit `$` binding, etc. |
+Pre&shy;fixed key&shy;words<br>E.g., `?var`<br> | Easy. | Very verbose. | Not very distinguishable from overloaded keyword. | Cf. [syntactic partial application’s `?this`](https://github.com/tc39/proposal-partial-application/issues/23). |
+Called key&shy;words<br>E.g., `var()` | Easy. | Very verbose. | Not very distinguishable from overloaded keyword. | Cf. [temporary bindings’ `var(…)`](https://github.com/tc39/proposal-pipeline-operator/issues/95). May be extendible to an explicitly parameterized form: `var()` with no explicit binding, `var($)` with an earlier explicit `$` binding, etc. |
 Key&shy;word pseudo-pro&shy;per&shy;ties<br>E.g., `var.$` | Easy. | Very verbose. | Not very distinguishable from overloaded keyword. | 
 
 ## Disqualified tokens
