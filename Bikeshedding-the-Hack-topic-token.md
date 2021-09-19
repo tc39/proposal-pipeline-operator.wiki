@@ -19,7 +19,6 @@ Token | Typing | Visual terseness | Visual ambiguity | Notes | TC39 opinions
 `?var` | Easy. | Very verbose. | Although `var` is generally discouraged compared to `let` and `const`, it will probably never be deprecated like `with` was, and [it must continue to remain usable](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-920240548). Some codebases use `var` often, and a scanning human reader might have much difficulty in readily visually distinguishing `?var` from `var`. | |
 `var()` | Easy. | Very verbose. | ″″ | May be extendible to an [explicitly parameterized form](https://github.com/tc39/proposal-pipeline-operator/issues/203): `var()` with no explicit binding, `var($)` with an earlier explicit `$` binding, etc. |
 `var.$` | Easy. | Very verbose. | ″″ | ″″ |
-`?this` | Easy. | Very verbose. | `this` is very common. A scanning human reader would have much difficulty in readily visually distinguishing `?this` from `this`. | Cf. [syntactic partial application’s `?this`](https://github.com/tc39/proposal-partial-application/issues/23). | | |
 
 ## Disqualified tokens
 Token | Disqualification reason
