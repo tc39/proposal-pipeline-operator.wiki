@@ -2,6 +2,8 @@ Hack pipes use **topic references** as **placeholders** in their pipes’ RHS bo
 
 Assuming that Hack pipes are chosen by TC39, the placeholder’s spelling would need to be **bikeshedded**. Possible spellings can be sorted into four categories: nullary operators, keywords, and special variables (although any special variable would be likely be blocked by several TC39 members).
 
+[Discussion is ongoing in issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91).
+
 ## Current possibilities
 
 Token | Typing | Visual terseness | Visual ambiguity | Notes | TC39 opinions
