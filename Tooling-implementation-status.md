@@ -1,6 +1,3 @@
-Note: Because TC39 is moving forward with Hack pipes rather than F# pipes,\
-the following table addresses tooling for Hack pipes.
-
 <table>
 <thead>
 <tr>
@@ -30,3 +27,6 @@ the following table addresses tooling for Hack pipes.
 <td><a href="https://youtrack.jetbrains.com/issue/WEB-29784">WEB-29784</a> and <a href="https://youtrack.jetbrains.com/issue/WEB-39247">WEB-39247</a>
 
 </table>
+
+Note: Because TC39 is moving forward with Hack pipes rather than F# pipes,\
+this table addresses tooling specifically for Hack pipes.
