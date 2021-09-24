@@ -1,4 +1,4 @@
-An unsorted, incomplete list of real-world use cases, for each of the [four pipeline proposals](.).
+This is an out-of-date, old, unsorted, incomplete list of real-world use cases, for each of the [four pipeline proposals](https://github.com/tc39/proposal-pipeline-operator/wiki).
 
 ## Hack Pipes
 See [the examples from the explainer](https://github.com/tc39/proposal-pipeline-operator/blob/master/README.md#real-world-examples).
