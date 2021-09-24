@@ -8,7 +8,7 @@
 <tbody>
 <tr>
 <th>Babel
-<td>Done! But currently only supports `%` as the topic and not `^` as the topic yet. 
+<td>Done! But currently only supports <code>%</code> as the topic and not <code>^</code> as the topic yet. 
 <td><a href="https://babeljs.io/blog/2021/07/26/7.15.0#hack-style-pipeline-operator-support-13191httpsgithubcombabelbabelpull13191-13416httpsgithubcombabelbabelpull13416">Hack plugin was added in v7.15</a>. See <a href="https://babeljs.io/docs/en/babel-plugin-proposal-pipeline-operator">Babel’s documentation</a>.
 
 <tr>
