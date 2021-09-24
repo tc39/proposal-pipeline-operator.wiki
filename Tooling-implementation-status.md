@@ -1,4 +1,5 @@
-Note: Because TC39 is moving forward with Hack pipes rather than F# pipes, the following table addresses tooling for Hack pipes.
+Note: Because TC39 is moving forward with Hack pipes rather than F# pipes,\
+the following table addresses tooling for Hack pipes.
 
 <table>
 <thead>
