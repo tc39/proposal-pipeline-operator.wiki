@@ -1,5 +1,17 @@
-# Overview
-This page summarizes our public discussions, which have been occurring since 2017.
+This is the wiki, which just about anyone can edit.
+
+Please check the sidebar for subpages.
+
+Other useful documents include:
+
+- **[HISTORY.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/HISTORY.md)**
+- **[CONTRIBUTING.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/CONTRIBUTING.md)
+- **[CODE_OF_CONDUCT.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/CODE_OF_CONDUCT.md)
+
+# Overview of previous proposals
+The following is an archive of a previous wiki home page that summarized our public discussions.
+
+For more detailed information on the history of the pipe proposal, please see **[HISTORY.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/HISTORY.md)**.
 
 - [Proposal 0: Minimal F# style](#proposal0-minimal-f-style) ([explainer #0](https://github.com/tc39/proposal-pipeline-operator/blob/master/README.md), [specification #0](https://github.com/tc39/proposal-pipeline-operator/blob/master/spec.html))
 - [Proposal 1: F# style with `await`](#proposal-1-f-style-with-await) ([explainer #1](https://github.com/valtech-nyc/proposal-fsharp-pipelines/blob/master/README.md), [spec #1](https://valtech-nyc.github.io/proposal-fsharp-pipelines/))
