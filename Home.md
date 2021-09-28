@@ -5,8 +5,8 @@ Please check the sidebar for subpages.
 Other useful documents include:
 
 - **[HISTORY.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/HISTORY.md)**
-- **[CONTRIBUTING.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/CONTRIBUTING.md)
-- **[CODE_OF_CONDUCT.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/CODE_OF_CONDUCT.md)
+- **[CONTRIBUTING.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/CONTRIBUTING.md)**
+- **[CODE_OF_CONDUCT.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/CODE_OF_CONDUCT.md)**
 
 # Overview of previous proposals
 The following is an archive of a previous wiki home page that summarized our public discussions.
