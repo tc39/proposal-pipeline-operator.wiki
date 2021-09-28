@@ -1,8 +1,8 @@
 This is the wiki, which just about anyone can edit.
 
-Please check the sidebar for subpages.
+Please check the sidebar for subpages, such as the **[topic-token bikeshedding page](https://github.com/tc39/proposal-pipeline-operator/wiki/Bikeshedding-the-Hack-topic-token)** and **[tooling status page](https://github.com/tc39/proposal-pipeline-operator/wiki/Tooling-implementation-status)**.
 
-Other useful documents include:
+Other useful documents you may want to read include:
 
 - **[HISTORY.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/HISTORY.md)**
 - **[CONTRIBUTING.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/CONTRIBUTING.md)**
