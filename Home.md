@@ -5,7 +5,7 @@ Please check the sidebar for subpages, such as the **[topic-token bikeshedding p
 Other useful documents you may want to read include:
 
 - **[HISTORY.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/HISTORY.md)**
-- **[README.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/README.md)
+- **[README.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/README.md)**
 - **[CONTRIBUTING.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/CONTRIBUTING.md)**
 - **[CODE_OF_CONDUCT.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/CODE_OF_CONDUCT.md)**
 
