@@ -1,3 +1,5 @@
+# Comparison of JavaScript dataflow proposals
+
 As of 2021-11, there are five Stage-1-or-2 TC39 proposals that are related to
 **dataflows** on JavaScript values – in which data is quickly modified by
 localized processing without having to assign each step to a temporary variable.
@@ -73,120 +75,6 @@ Function.pipe etc.
 </thead>
 
 <tbody>
-<tr>
-<td>
-
-Dataflow through array literal
-
-</td>
-<td></td>
-<td>
-
-```js
-element |> [ ^^ ]
-```
-
-</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>
-
-Dataflow through object literal
-
-</td>
-<td></td>
-<td>
-
-```js
-element |> { key: ^^ }
-```
-
-</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>
-
-Dataflow through tuple literal
-
-</td>
-<td></td>
-<td>
-
-```js
-element |> #[ ^^ ]
-```
-
-</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>
-
-Dataflow through record literal
-
-</td>
-<td></td>
-<td>
-
-```js
-element |> #{ key: ^^ }
-```
-
-</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>
-
-Dataflow through template literal
-
-</td>
-<td></td>
-<td>
-
-```js
-element |> `${ ^^ }`
-```
-
-</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>
-
-Dataflow through arithmetic operation
-
-</td>
-<td></td>
-<td>
-
-```js
-element |> ^^ + 1
-```
-
-</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
 <tr>
 <td>
 
@@ -377,6 +265,120 @@ await Function.pipeAsync(await arg0,
 ```
 
 </td>
+</tr>
+<tr>
+<td>
+
+Dataflow through array literal
+
+</td>
+<td></td>
+<td>
+
+```js
+element |> [ ^^ ]
+```
+
+</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+Dataflow through object literal
+
+</td>
+<td></td>
+<td>
+
+```js
+element |> { key: ^^ }
+```
+
+</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+Dataflow through tuple literal
+
+</td>
+<td></td>
+<td>
+
+```js
+element |> #[ ^^ ]
+```
+
+</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+Dataflow through record literal
+
+</td>
+<td></td>
+<td>
+
+```js
+element |> #{ key: ^^ }
+```
+
+</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+Dataflow through template literal
+
+</td>
+<td></td>
+<td>
+
+```js
+element |> `${ ^^ }`
+```
+
+</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+Dataflow through arithmetic operation
+
+</td>
+<td></td>
+<td>
+
+```js
+element |> ^^ + 1
+```
+
+</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>
