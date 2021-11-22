@@ -24,6 +24,7 @@ holistically consider the entire space of solutions. Ordinary method chaining is
 also included as a standard of comparison.
 
 * `method` is a function that uses the `this` binding.
+* `receiver` is an object that will receiver a function via its `this` binding.
 * `ns.fn`, `fn0`, and `fn1` are functions that do not use the `this` binding.
 * `ns` is a non-constructor object. The extensions syntax’s ternary `::` `:`
   operator is polymorphic depending on whether its middle operand is a
@@ -103,14 +104,14 @@ receiver |> ^^.method()
 <tr>
 <td>
 
-Dataflow through `receiver` of `ns.fn` that `receiver` does not have
+Dataflow through `obj.method` (when not already owned by its `receiver`)
 
 </td>
 <td></td>
 <td>
 
 ```js
-receiver |> ns.fn.call(^^)
+receiver |> obj.method.call(^^)
 ```
 
 </td>
@@ -118,14 +119,14 @@ receiver |> ns.fn.call(^^)
 <td>
 
 ```js
-receiver::ns.fn()
+receiver::obj.method()
 ```
 
 </td>
 <td>
 
 ```js
-receiver::(ns.fn)()
+receiver::(obj.method)()
 ```
 
 </td>
