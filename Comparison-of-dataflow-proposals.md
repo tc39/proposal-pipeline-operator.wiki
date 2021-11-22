@@ -1,3 +1,5 @@
+# Comparison of JavaScript dataflow proposals
+
 As of 2021-11, there are five Stage-1-or-2 TC39 proposals that are related to
 **dataflows** on JavaScript values – in which data is quickly modified by
 localized processing without having to assign each step to a temporary variable.
@@ -23,7 +25,7 @@ also included as a standard of comparison.
 
 * `method` is a function that uses the `this` binding.
 * `receiver` is an object that will receiver a function via its `this` binding.
-* `ns.fn`, `fn0`, and `fn1` are functions that do not use the `this` binding.
+* `ns.fn` is a function that does not use the `this` binding.
 * `ns` is a non-constructor object. The extensions syntax’s ternary `::` `:`
   operator is polymorphic depending on whether its middle operand is a
   constructor or not. For more information, see the [2020-11 extensions
