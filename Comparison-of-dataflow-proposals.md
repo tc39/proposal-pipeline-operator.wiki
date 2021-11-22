@@ -1,5 +1,3 @@
-# Comparison of JavaScript dataflow proposals
-
 As of 2021-11, there are five Stage-1-or-2 TC39 proposals that are related to
 **dataflows** on JavaScript values – in which data is quickly modified by
 localized processing without having to assign each step to a temporary variable.
@@ -79,7 +77,7 @@ Function.pipe etc.
 <tr>
 <td>
 
-Dataflow through `receiver` of `method` that `receiver` already has
+Dataflow through `receiver.method` (when already in the `receiver`)
 
 </td>
 <td>
@@ -104,7 +102,7 @@ receiver |> ^^.method()
 <tr>
 <td>
 
-Dataflow through `obj.method` (when not already owned by its `receiver`)
+Dataflow through `obj.method` (when not already in the `receiver`)
 
 </td>
 <td></td>
@@ -569,60 +567,6 @@ receiver.method~(arg0, ?)
 <td></td>
 <td></td>
 <td></td>
-</tr>
-<tr>
-<td>
-
-Creating sync callback by composing unary `fn0` and `fn1`
-
-</td>
-<td></td>
-<td>
-
-```js
-(...args) => args
-  |> fn0(...^^)
-  |> fn1(...^^)
-```
-
-</td>
-<td></td>
-<td></td>
-<td></td>
-<td>
-
-```js
-Function.flow(fn0, fn1)
-```
-
-</td>
-</tr>
-<tr>
-<td>
-
-Creating async callback by composing unary `fn0` and `fn1`
-
-</td>
-<td></td>
-<td>
-
-```js
-(...args) => args
-  |> await fn0(...^^)
-  |> await fn1(...^^)
-```
-
-</td>
-<td></td>
-<td></td>
-<td></td>
-<td>
-
-```js
-Function.flowAsync(fn0, fn1)
-```
-
-</td>
 </tr>
 </tbody>
 </table>
