@@ -542,7 +542,8 @@ receiver::receiver.method
 <tr>
 <td>
 
-Extracting n-ary `receiver.method` and `arg0`, omitting `arg1`
+Extracting n-ary `receiver.method` bound to `receiver` with `arg0`, omitting
+`arg1`
 
 </td>
 <td>
