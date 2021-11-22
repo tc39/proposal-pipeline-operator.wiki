@@ -1,3 +1,5 @@
+# Comparison of JavaScript dataflow proposals
+
 As of 2021-11, there are five Stage-1-or-2 TC39 proposals that are related to
 **dataflows** on JavaScript values – in which data is quickly modified by
 localized processing without having to assign each step to a temporary variable.
@@ -159,7 +161,7 @@ Dataflow through template literal
 <td>
 
 ```js
-`element |> `${ ^^ }` `
+element |> `${ ^^ }`
 ```
 
 </td>
