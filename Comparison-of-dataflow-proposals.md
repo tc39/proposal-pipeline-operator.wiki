@@ -398,7 +398,8 @@ const property = Object
 
 ```js
 const property = obj
-  |> Object.getOwnPropertyDescriptor(^^, 'property')
+  |> Object
+    .getOwnPropertyDescriptor(^^, 'property')
 ```
 
 </td>
