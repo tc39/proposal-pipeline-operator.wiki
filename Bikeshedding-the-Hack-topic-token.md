@@ -19,7 +19,6 @@ Token | Disqualification reason
 `%` | Would increase tokenizer complexity like currently for `/` (distinguishing binary division vs. RegExp literal).
 `^` | ″″
 `@` | `@(expression)` is ambiguous with decorators.
-`#` | `#[0]` is ambiguous with tuples.
 `?` | Confusing with conditional `?` `:`, nullish coalescing `??`, and optional chaining `.?`.
 `##` | Confusing with tuple literals `#[]` and record literals `#{}`.
 `::` | Lack of support from any TC39 representative.
