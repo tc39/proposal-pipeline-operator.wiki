@@ -38,5 +38,5 @@ Token | Disqualification reason
 `_` | ″″
 `$_` | ″″
 `it` | ″″
-`@it` | Lack of support from any TC39 representative. Excessive length. Ambiguous with decorators due to automatic semicolon insertion.
+`@it` | [Lack of support from any TC39 representative. Excessive length. Ambiguous with decorators due to automatic semicolon insertion.](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-993853035)
 Non-ASCII symbols | Almost certainly would be rejected by TC39.
