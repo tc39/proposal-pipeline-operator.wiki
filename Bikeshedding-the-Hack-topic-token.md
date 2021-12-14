@@ -30,7 +30,7 @@ Token | Disqualification reason
 `(?)` | ″″
 `var` | `var[x] = y` is ambiguous in do expressions: `a \|> do { var[x] = y }`.
 `var` | `var[x] = y` is ambiguous in do expressions: `a \|> do { var[x] = y }`.
-`?var` | Lack of support from any TC39 representative.
+`?var` | Lack of support from any TC39 representative. Excessive length.
 `@var` | ″″
 `var()` | ″″
 `var.$` | ″″
@@ -38,4 +38,5 @@ Token | Disqualification reason
 `_` | ″″
 `$_` | ″″
 `it` | ″″
+`@it` | Lack of support from any TC39 representative. Excessive length. Ambiguous with decorators due to automatic semicolon insertion.
 Non-ASCII symbols | Almost certainly would be rejected by TC39.
