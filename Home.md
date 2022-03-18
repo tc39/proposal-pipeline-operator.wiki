@@ -9,7 +9,10 @@ Other useful documents you may want to read include:
 - **[CONTRIBUTING.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/CONTRIBUTING.md)**
 - **[CODE_OF_CONDUCT.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/CODE_OF_CONDUCT.md)**
 
-# Overview of previous proposals
+<details>
+
+<summary>Overview of previous proposals</summary>
+
 The following is an archive of a previous wiki home page that summarized our public discussions.
 
 For more detailed information on the history of the pipe proposal, please see **[HISTORY.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/HISTORY.md)**.
@@ -246,3 +249,5 @@ anArray => anArray
  |> new User.Result(^)
  |> console.log;
 ```
+
+</details>
