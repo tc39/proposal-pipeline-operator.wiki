@@ -14,7 +14,6 @@ Assuming that Hack pipes are chosen by TC39, the placeholder’s spelling would 
 
 **Typing easiness**: Is it difficult to type in common keyboard formats?
 
-### Frequency of cases
 When judging how each candidate topic token fulfills these criteria, we must weigh its benefits and costs by how often we expect them to occur in code.
 
 Expected Benefit<br>
