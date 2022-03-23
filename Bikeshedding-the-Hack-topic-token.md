@@ -6,12 +6,13 @@ Assuming that Hack pipes are chosen by TC39, the placeholder’s spelling would 
 
 ## Current possibilities
 
-Token | Typing | Visual terseness | Visual ambiguity | Notes | TC39 opinions
-:-: | - | - | - | - | -
-`#` | Very easy. | Very terse. | Most pipe expressions would not contain private fields. | Ambiguous with hash-style [tuples](https://github.com/tc39/proposal-record-tuple/) `#[ ]` but not with at-style tuples `@[ ]` or bar-style tuples `[\| \|]`. This is still unsettled; see [tc39/proposal-record-tuple#10](https://github.com/tc39/proposal-record-tuple/issues/10#issuecomment-993130019). | [@js-choi: Likes more than `@@` and `%%`](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-991073429).<br>[@littledan: Neutral](http://logs.libuv.org/tc39/2018-02-10).<br>[@tabatkins: Neutral, slightly aesthetically favored over `%`.](https://github.com/js-choi/proposal-hack-pipes/issues/2#issuecomment-849179767)
-`^^` | Very easy. | Somewhat terse. | Bitwise xor `^` is extremely rare. Additionally, unlike surrounding code, `^^` does not sit on the typographic midline. | Many non-English keyboard layouts use their ^ key as a [dead key](https://en.wikipedia.org/wiki/Dead_key) for inserting [circumflex letters](https://en.wikipedia.org/wiki/Circumflex). However, this is not a big problem: an [investigation about ^ keys by @jamiebuilds](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-918511637) found that these keyboard layouts generally insert `^^` directly.<br>The arrow points “upwards” at the previous value. | [@jamiebuilds: Likes](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-909639769).<br>[@js-choi: Likes more than `@@` and `%%`](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-990614661).<br>[@leobalter: Likes](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-920378582).
-`%%` | Very easy. | Somewhat terse. | Most pipe expressions would not contain the remainder operator `%`. | Somewhat resembles [printf format strings](https://en.wikipedia.org/wiki/Printf_format_string). | 
-`@@` | Very easy. | Somewhat terse. | Most pipe expressions would not contain decorator expressions. | | @rbuckton: Neutral; had wished to preserve for [compile-time decorators](https://github.com/tc39/proposal-decorators/issues/433) but subsequently [withdrew this request](https://github.com/tc39/proposal-decorators/issues/433#issuecomment-969079756). |
+Token | Notes | TC39 opinions
+:-: | - | -
+`^^` | Bitwise xor `^` is extremely rare; would require separation from bitwise xor with space or parentheses (e.g., `x \|> ^^ ^ 2`).<br>Unlike surrounding code, `^^` does not sit on the typographic midline.<br>Many non-English keyboard layouts use their ^ key as a [dead key](https://en.wikipedia.org/wiki/Dead_key) for inserting [circumflex letters](https://en.wikipedia.org/wiki/Circumflex). However, this is not a big problem: an [investigation about ^ keys by @jamiebuilds](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-918511637) found that these keyboard layouts generally insert `^^` directly.<br>The arrow points “upwards” at the previous value. | [@jamiebuilds: Likes](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-909639769).<br>[@js-choi: Likes more than `@@` and `%%`](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-990614661).<br>[@leobalter: Likes](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-920378582).
+`%%` | Most pipe expressions would not contain the remainder operator `%`; would require separation from remainder with space or parentheses (e.g., `x \|> %% % 2`).<br>Somewhat resembles [printf format strings](https://en.wikipedia.org/wiki/Printf_format_string). | 
+`@@` | Most pipe expressions would not contain decorator expressions; unambiguous with them. | @rbuckton: Neutral; had wished to preserve for [compile-time decorators](https://github.com/tc39/proposal-decorators/issues/433) but subsequently [withdrew this request](https://github.com/tc39/proposal-decorators/issues/433#issuecomment-969079756). |
+`#_` | May be visually noisy with [tuple literals `#[]` and record literals `#{}`](https://github.com/tc39/proposal-record-tuple). | [@rkirsling: “Worth considering”](https://matrixlogs.bakkot.com/Pipeline_Champions/2022-03-23#L2). [@js-choi: Prefers to `##`](https://matrixlogs.bakkot.com/Pipeline_Champions/2022-03-23#L4).
+`##` | May be visually noisy with [tuple literals `#[]` and record literals `#{}`](https://github.com/tc39/proposal-record-tuple). | [@js-choi: Against](https://github.com/tc39/incubator-agendas/blob/main/notes/2021/11-15.md).<br>[@TabAtkins: Slightly in favor over `@@` and `%%`](https://github.com/tc39/incubator-agendas/blob/main/notes/2021/11-15.md).
 
 ## Disqualified tokens
 Token | Disqualification reason
@@ -19,8 +20,8 @@ Token | Disqualification reason
 `%` | Would increase tokenizer complexity like currently for `/` (distinguishing binary division vs. RegExp literal).
 `^` | ″″
 `@` | `@(expression)` is ambiguous with decorators.
+`#` | `#[0]` is ambiguous with [tuple literals](https://github.com/tc39/proposal-record-tuple).
 `?` | Confusing with conditional `?` `:`, nullish coalescing `??`, and optional chaining `.?`.
-`##` | Confusing with tuple literals `#[]` and record literals `#{}`.
 `::` | Lack of support from any TC39 representative.
 `><` | ″″
 `<>` | ″″
