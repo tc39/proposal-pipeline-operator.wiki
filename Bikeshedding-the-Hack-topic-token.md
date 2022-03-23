@@ -4,6 +4,29 @@ Assuming that Hack pipes are chosen by TC39, the placeholder’s spelling would 
 
 [Discussion is ongoing in issue #91](https://github.com/tc39/proposal-pipeline-operator/issues/91).
 
+## Criteria for choosing the token
+
+**Parsing simplicity**: Does the topic make parsing more complex or contextual for computer or human readers?
+
+**Visual distinguishability**: Is the topic easy to identify when humans quickly scan code? How often will other symbols resemble the topic reference? Does visual noise frequently blur into ASCII soup?
+
+**Textual brevity**: Does it make code excessively more verbose?
+
+**Typing easiness**: Is it difficult to type in common keyboard formats?
+
+### Frequency of cases
+When judging how each candidate topic token fulfills these criteria, we must weigh its benefits and costs by how often we expect them to occur in code.
+
+Expected Benefit<br>
+= Expected Number of Occurrences<br>
+× Expected Benefit per Occurrence
+
+Expected Cost<br>
+= Expected Number of Occurrences<br>
+× Expected Cost per Occurrence
+
+For example, the candidate topic ## and tuple literals #[ ] resemble each other, which has a cost to visual distinguishability. If tuple literals (and therefore that cost) are expected to occur frequently, then the cost must be multiplied by that large number of occurrences.
+
 ## Current possibilities
 
 Token | Notes | TC39 opinions
