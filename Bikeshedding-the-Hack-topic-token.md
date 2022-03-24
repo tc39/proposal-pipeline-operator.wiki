@@ -40,7 +40,7 @@ Token | Notes | TC39 opinions
 ## Disqualified tokens
 Token | Disqualification reason
 :-: | -
-`%` | Would increase tokenizer complexity like currently for `/` (distinguishing binary division vs. RegExp literal).
+`%` | [Pushback from implementor due to parsing complexity](https://github.com/tc39/incubator-agendas/blob/main/notes/2021/11-15.md#topic-token). Would increase coupling between tokenizer and tree parser like currently for `/` (distinguishing binary division vs. RegExp literal).
 `^` | ″″
 `#` | `#[0]` is ambiguous with [tuple literals](https://github.com/tc39/proposal-record-tuple).
 `?` | Confusing with conditional `?` `:`, nullish coalescing `??`, and optional chaining `.?`.
