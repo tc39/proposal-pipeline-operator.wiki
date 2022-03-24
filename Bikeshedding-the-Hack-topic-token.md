@@ -47,8 +47,8 @@ Token | Disqualification reason
 `::` | Lack of support from any TC39 representative.
 `><` | ″″
 `<>` | ″″
-`\<?\>` | ″″
-`\<?\>` | ″″
+`<?>` | ″″
+`>?<` | ″″
 `{?}` | ″″
 `(?)` | ″″
 `var` | `var[x] = y` is ambiguous in do expressions: `a \|> do { var[x] = y }`.
