@@ -46,9 +46,9 @@ Token | Disqualification reason
 `#` | `#[0]` is ambiguous with [tuple literals](https://github.com/tc39/proposal-record-tuple).
 `?` | Confusing with conditional `?` `:`, nullish coalescing `??`, and optional chaining `.?`.
 `@` | [Complex interactions with decorator syntax that may close off further extensions to decorator syntax](https://github.com/tc39/proposal-pipeline-operator/issues/91#issuecomment-1090969864).
+`><` | Complicated tokenization in `3>><`.
+`<>` | Complicated tokenization in `3<<>`. Also, JSX already uses `<>`.
 `::` | Lack of support from any TC39 representative.
-`><` | ″″
-`<>` | ″″
 `<?>` | ″″
 `>?<` | ″″
 `{?}` | ″″
