@@ -54,7 +54,6 @@ Token | Disqualification reason
 `{?}` | ″″
 `(?)` | ″″
 `var` | `var[x] = y` is ambiguous in do expressions: `a \|> do { var[x] = y }`.
-`var` | `var[x] = y` is ambiguous in do expressions: `a \|> do { var[x] = y }`.
 `?var` | Lack of support from any TC39 representative. Excessive length.
 `@var` | ″″
 `var()` | ″″
