@@ -50,7 +50,7 @@ Token | Disqualification reason
 `<>` | Complicated tokenization in `3<<>`. Also, JSX already uses `<>`.
 `::` | Lack of support from any TC39 representative.
 `..` | `...a` would always tokenize as `...` then `a`; `.. .x` would always need a space; [received cold TC39 reception][2025-03-05]
-`~~` | `x |> ~~f()` would be very confusing; [received cold TC39 reception][2025-03-05]
+`~~` | `x \|> ~~f()` would be very confusing; [received cold TC39 reception][2025-03-05]
 `<?>` | ″″
 `>?<` | ″″
 `{?}` | ″″
