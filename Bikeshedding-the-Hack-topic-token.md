@@ -49,6 +49,8 @@ Token | Disqualification reason
 `><` | Complicated tokenization in `3>><`.
 `<>` | Complicated tokenization in `3<<>`. Also, JSX already uses `<>`.
 `::` | Lack of support from any TC39 representative.
+`..` | `...a` would always tokenize as `...` then `a`; `.. .x` would always need a space; [received cold TC39 reception][2025-03-05]
+`~~` | `x |> ~~f()` would be very confusing; [received cold TC39 reception][2025-03-05]
 `<?>` | ″″
 `>?<` | ″″
 `{?}` | ″″
@@ -66,3 +68,4 @@ Token | Disqualification reason
 Non-ASCII symbols | Almost certainly would be rejected by TC39.
 
 [PFA syntax]: https://github.com/tc39/proposal-partial-application
+[2025-03-05]: https://matrixlogs.bakkot.com/Pipeline_Champions/2025-03-05
