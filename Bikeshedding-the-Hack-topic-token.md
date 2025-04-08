@@ -24,7 +24,7 @@ Expected Cost<br>
 = Expected Number of Occurrences<br>
 × Expected Cost per Occurrence
 
-For example, the candidate topic ## and tuple literals #[ ] resemble each other, which has a cost to visual distinguishability. If tuple literals (and therefore that cost) are expected to occur frequently, then the cost must be multiplied by that large number of occurrences.
+For example, the candidate topic `##` and tuple literals `#[]` resemble each other, which has a cost to visual distinguishability. If tuple literals (and therefore that cost) are expected to occur frequently, then the cost must be multiplied by that large number of occurrences.
 
 ## Current possibilities
 
