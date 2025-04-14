@@ -1,4 +1,15 @@
-This is an out-of-date, old, unsorted, incomplete list of real-world use cases, for each of the [four pipeline proposals](https://github.com/tc39/proposal-pipeline-operator/wiki).
+This was an out-of-date, old, unsorted, incomplete list of real-world use cases.
+
+For more-up-to-date example use cases, see these sections in the [proposal explainer](https://github.com/tc39/proposal-pipeline-operator/blob/main/README.md#real-world-examples):
+
+* [Why a pipe operator](https://github.com/tc39/proposal-pipeline-operator/blob/main/README.md#why-a-pipe-operator)
+* [Why the Hack pipe operator](https://github.com/tc39/proposal-pipeline-operator/blob/main/README.md#why-the-hack-pipe-operator)
+* [Real-world examples](https://github.com/tc39/proposal-pipeline-operator/blob/main/README.md#real-world-examples)
+
+<details>
+<summary>Old content from 2021</summary>
+
+[For context, see [HISTORY.md](https://github.com/tc39/proposal-pipeline-operator/blob/main/HISTORY.md).]
 
 ## Hack Pipes
 See [the examples from the explainer](https://github.com/tc39/proposal-pipeline-operator/blob/master/README.md#real-world-examples).
@@ -98,3 +109,5 @@ return Event.create(
 return Object.assign(attrs, { parent_id: parentId, status: 'draft' })
   |> Event.create
 ```
+
+</details>
